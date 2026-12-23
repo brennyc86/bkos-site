@@ -41,7 +41,7 @@ else
 fi
 tar -C "$TMP/site" -czf "$TMP/site.tgz" .
 scp -q "$TMP/site.tgz" "$SERVER:/tmp/bkos-site.tgz"
-ssh "$SERVER" "set -e; sudo install -d -o bkos -g bkos -m 750 '$MAP'; \
+ssh "$SERVER" "set -e; cd /; sudo install -d -o bkos -g bkos -m 750 '$MAP'; \
   sudo -u bkos sh -c 'find \"$MAP\" -mindepth 1 -delete'; \
   sudo -u bkos tar -xzf /tmp/bkos-site.tgz -C '$MAP' --no-same-owner; \
   sudo -u bkos find '$MAP' -type d -exec chmod 755 {} + ; sudo -u bkos find '$MAP' -type f -exec chmod 644 {} + ; \

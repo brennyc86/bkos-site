@@ -179,12 +179,12 @@
     <p class="lead" data-t="gesch_intro">BKOS bestaat al langer dan het huidige scherm. De eerdere versies staan op een tweede GitHub-account en zijn nog steeds in te zien.</p>
     <ol class="tijdlijn">
       <li>
-        <div class="tl-kop"><h3>BKOS3</h3><span class="tl-datum" id="tl-BKOS3">2024</span></div>
+        <div class="tl-kop"><h3>BKOS3</h3><span class="tl-datum">2024</span></div>
         <p data-t="bkos3_tekst">Versie 3, geschreven voor de Raspberry Pi Pico en de ESP32 met een klein ILI9341- of ILI9488-scherm. Met een schakelscherm, sensorschermen, een SD-kaartlezer, instellingen voor de IO en een paar spelletjes zoals mijnenveger en boter-kaas-en-eieren.</p>
         <a class="knop klein rand" href="https://github.com/BrendanKoster86/BKOS3" data-t="bekijk_github">Bekijk op GitHub</a>
       </li>
       <li>
-        <div class="tl-kop"><h3>BKOS4</h3><span class="tl-datum" id="tl-BKOS4">2025</span></div>
+        <div class="tl-kop"><h3>BKOS4</h3><span class="tl-datum">2025–2026</span></div>
         <p data-t="bkos4_tekst">Versie 4, met als doel naast de Pico ook de ESP32 te ondersteunen, waaronder de CYD (ESP32-2432S028R) en de grotere 4,3- en 7-inch schermen met de ESP32-S3. Met apps voor exterieur en morse, spelletjes en de eerste updates via GitHub. BKOS4 bleef een werkversie; de huidige firmware is eruit voortgekomen.</p>
         <a class="knop klein rand" href="https://github.com/BrendanKoster86/BKOS4" data-t="bekijk_github">Bekijk op GitHub</a>
       </li>
@@ -213,8 +213,9 @@
       </div>
     </div>
     <pre class="codeblok" aria-label="Fragment uit BaseKOS4.ino"><code><span class="c">// BaseKOS4.ino</span>
-<span class="k">#define</span> HARDWARE 5  <span class="c">// 0-1: Pico, 2: CYD,</span>
-                    <span class="c">// 3: ESP32, 4-5: S3 4,3"/7"</span>
+<span class="c">// 0-1 Pico, 2 CYD, 3 ESP32,</span>
+<span class="c">// 4-5 ESP32-S3 4,3" of 7"</span>
+<span class="k">#define</span> HARDWARE 5
 <span class="k">#include</span> <span class="s">"parameters.h"</span>
 <span class="k">#include</span> <span class="s">"hardware.h"</span>
 
