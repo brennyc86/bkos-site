@@ -1,6 +1,6 @@
 # bkos-site
 
-De website van **BKOS**, de firmware van de [Bootcomputer](https://bootcomputer.nl/): informatie, downloads, een
+De website van **BKOS**, de software (een klein besturingssysteem voor aanraakschermen) die nu op de [Bootcomputer](https://bootcomputer.nl/) draait: informatie, apps, apparaten, downloads, een
 doorkijkje in de code op GitHub en de eerdere versies (BKOS3, BKOS4) plus BaseKOS als startpunt voor eigen software.
 
 - Test: https://test.bkos.nl (niet vindbaar voor zoekmachines)

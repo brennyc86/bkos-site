@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BKOS: de software van de Bootcomputer</title>
-<meta name="description" content="BKOS is de firmware van de Bootcomputer: een open, niet-commerciële boordcomputer voor je boot. Informatie, downloads en de code op GitHub.">
+<title>BKOS: een klein besturingssysteem voor aanraakschermen</title>
+<meta name="description" content="BKOS is software voor microcontrollers met een aanraakscherm: een eigen interface, Lua-apps met een appwinkel, IO-modules, draadloze updates en een online koppeling. Het draait nu op de Bootcomputer.">
 <meta name="theme-color" content="#1c4030">
 <link rel="icon" href="afbeeldingen/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stijl.css">
-<meta property="og:title" content="BKOS: de software van de Bootcomputer">
-<meta property="og:description" content="Informatie, downloads en de code van BKOS, de firmware van de Bootcomputer.">
-<meta property="og:image" content="afbeeldingen/scherm-huispaneel.jpg">
+<meta property="og:title" content="BKOS: een klein besturingssysteem voor aanraakschermen">
+<meta property="og:description" content="Interface, Lua-apps en appwinkel, IO, updates en online koppeling. De code is openbaar in te zien op GitHub.">
+<meta property="og:image" content="afbeeldingen/scherm-apps.jpg">
 </head>
 <body>
 
-<div class="banner" data-t="banner">In testfase. BKOS is een niet-commercieel hobbyproject: vrij te gebruiken voor je eigen boot. Gebruik is op eigen risico.</div>
+<div class="banner" data-t="banner">In testfase. BKOS is een niet-commercieel hobbyproject: vrij te gebruiken voor eigen, niet-commercieel gebruik. Gebruik is op eigen risico.</div>
 
 <header class="kop">
   <div class="breed kop-in">
@@ -24,10 +24,11 @@
     </a>
     <nav class="menu" id="menu">
       <a href="#wat" data-t="nav_wat">Wat is BKOS</a>
-      <a href="#downloads" data-t="nav_downloads">Downloads</a>
+      <a href="#apps" data-t="nav_apps">Apps</a>
+      <a href="#apparaten" data-t="nav_apparaten">Apparaten</a>
+      <a href="#installeren" data-t="nav_installeren">Installeren</a>
       <a href="#code" data-t="nav_code">Code</a>
-      <a href="#geschiedenis" data-t="nav_geschiedenis">Eerdere versies</a>
-      <a href="#zelf" data-t="nav_zelf">Zelf bouwen</a>
+      <a href="#geschiedenis" data-t="nav_geschiedenis">Geschiedenis</a>
     </nav>
     <div class="kop-rechts">
       <button class="taal" id="taalknop" type="button" aria-label="Switch to English">EN</button>
@@ -43,18 +44,18 @@
 <section class="held">
   <div class="breed held-in">
     <div class="held-tekst">
-      <p class="voorkop" data-t="held_voorkop">Firmware voor de Bootcomputer</p>
-      <h1 data-t="held_titel">De boordcomputer voor je eigen boot</h1>
-      <p class="intro" data-t="held_intro">BKOS draait op een 7-inch aanraakscherm aan boord. Verlichting en schakelpaneel, weer, getij en stroming, bediening vanaf je telefoon en meldingen via WhatsApp. Alles werkt ook zonder internet.</p>
+      <p class="voorkop" data-t="held_voorkop">Software voor microcontrollers met een aanraakscherm</p>
+      <h1 data-t="held_titel">Een klein besturingssysteem voor aanraakschermen</h1>
+      <p class="intro" data-t="held_intro">BKOS (Brendan Koster OS) geeft een ESP32 met een scherm een eigen interface, apps in Lua met een appwinkel, aansturing van IO-modules, draadloze updates en een koppeling met je telefoon. Het draait nu op de Bootcomputer, een 7-inch scherm aan boord. De code is opgezet om ook op andere borden te draaien.</p>
       <div class="knoppen">
         <a class="knop hoofd" href="https://online.bkos.nl/installer/" data-t="knop_installeren">Installeren</a>
-        <a class="knop" href="https://online.bkos.nl/demo/" data-t="knop_demo">Probeer de demo</a>
+        <a class="knop" href="#apps" data-t="knop_app">Een app maken</a>
         <a class="knop rand" href="https://github.com/brennyc86/BKOS-NUI" data-t="knop_code">Bekijk de code</a>
       </div>
       <p class="stabiel" id="stabiel-held" hidden></p>
     </div>
     <figure class="held-beeld">
-      <div class="scherm"><img src="afbeeldingen/scherm-huispaneel.jpg" width="800" height="480" alt="Het huispaneel van BKOS: verlichting en apparaten als tegels op het aanraakscherm" data-t-alt="alt_huispaneel"></div>
+      <div class="scherm"><img src="afbeeldingen/scherm-apps.jpg" width="800" height="480" alt="Het appscherm van BKOS: tegels voor de klok, een schaakspel, zeeslag en de appwinkel" data-t-alt="alt_apps"></div>
     </figure>
   </div>
 </section>
@@ -62,79 +63,185 @@
 <section id="wat" class="blok">
   <div class="breed">
     <h2 data-t="wat_titel">Wat is BKOS?</h2>
-    <p class="lead" data-t="wat_intro">BKOS (Brendan Koster OS) is de software die op het scherm van de <a href="https://bootcomputer.nl/">Bootcomputer</a> draait. De Bootcomputer is het hele project: het scherm, de IO-modules, de printplaten en de apps. BKOS is het hart ervan en wordt als eigen project verder ontwikkeld.</p>
+    <p class="lead" data-t="wat_intro">BKOS is de software, niet het apparaat. Het zit tussen de hardware en wat je op het scherm ziet: onderin een laag die het bord, het scherm, de aanraaklaag en de IO aanstuurt, daarboven de schermen en diensten van BKOS, en bovenop de apps.</p>
+    <div class="lagen">
+      <div class="laag l-apps"><strong data-t="laag1_titel">Apps</strong><span data-t="laag1_tekst">Lua-scripts uit de appwinkel, in een afgeschermde omgeving</span></div>
+      <div class="laag l-os"><strong>BKOS</strong><span data-t="laag2_tekst">interface en schermen, IO, netwerk, gegevens, updates, online koppeling</span></div>
+      <div class="laag l-hw"><strong data-t="laag3_titel">Hardwarelaag</strong><span data-t="laag3_tekst">scherm, aanraaklaag, IO-bus en bestandssysteem per bord</span></div>
+      <div class="laag l-bord"><strong data-t="laag4_titel">Bord</strong><span data-t="laag4_tekst">nu: ESP32-S3 met 7-inch scherm · in de code: ook ESP32, CYD en Pico W</span></div>
+    </div>
     <div class="raster drie">
       <article class="kaart">
-        <img src="afbeeldingen/scherm-hoofdscherm.jpg" width="800" height="480" loading="lazy" alt="Hoofdscherm met knoppen voor verlichting en apparaten" data-t-alt="alt_hoofdscherm">
-        <h3 data-t="f1_titel">Schakelpaneel en verlichting</h3>
-        <p data-t="f1_tekst">Binnen- en buitenverlichting, rood nachtlicht en apparaten zoals 230V, water en USB. Met ALLES AAN/UIT voor de kajuit.</p>
+        <img src="afbeeldingen/scherm-instellingen.jpg" width="800" height="480" loading="lazy" alt="Het instellingenscherm van BKOS met tegels per onderdeel" data-t-alt="alt_instellingen">
+        <h3 data-t="f1_titel">Een eigen interface</h3>
+        <p data-t="f1_tekst">Schermen met een vaste navigatiebalk, zeven kleurenpaletten waaronder een nachtstand, en een aanraakkalibratie die per schermstand wordt bewaard.</p>
       </article>
       <article class="kaart">
-        <img src="afbeeldingen/demo-boot-nacht-motor.jpg" width="1000" height="600" loading="lazy" alt="Tekening uit de demo: de boot 's nachts op de motor, met de bijbehorende lantaarns aan" data-t-alt="alt_lantaarns">
-        <h3 data-t="f2_titel">Vaarmodus en lantaarns</h3>
-        <p data-t="f2_tekst">Kies haven, zeilen, motor of anker. De navigatieverlichting volgt de vaarmodus en kan vanzelf aan als het donker wordt.</p>
+        <img src="afbeeldingen/scherm-io.jpg" width="800" height="480" loading="lazy" alt="Het IO-overzicht van BKOS: kanalen met hun naam en een aan/uit-knop" data-t-alt="alt_io">
+        <h3 data-t="f2_titel">IO-modules</h3>
+        <p data-t="f2_tekst">BKOS leest en schakelt kanalen op IO-modules via een seriële bus: tot 30 modules van 8 kanalen, elk met een eigen naam. Een ingang wordt nooit als uitgang aangestuurd.</p>
       </article>
       <article class="kaart">
-        <img src="afbeeldingen/scherm-getij.jpg" width="800" height="480" loading="lazy" alt="Getijdenscherm met hoog- en laagwater voor de komende dagen" data-t-alt="alt_getij">
-        <h3 data-t="f3_titel">Weer, getij en stroming</h3>
-        <p data-t="f3_tekst">Weersverwachting, getijden en een vaartijdplanner die rekening houdt met de stroming tussen havens in Nederland en België.</p>
+        <img src="afbeeldingen/scherm-netwerk.jpg" width="800" height="480" loading="lazy" alt="Het netwerkscherm van BKOS met gekoppelde apparaten" data-t-alt="alt_netwerk">
+        <h3 data-t="f3_titel">Meerdere apparaten samen</h3>
+        <p data-t="f3_tekst">Apparaten met BKOS vinden elkaar draadloos via ESP-NOW. Eén is de master; de andere werken als extra paneel of als IO-uitbreiding, en de IO wordt gedeeld.</p>
       </article>
       <article class="kaart">
-        <img src="afbeeldingen/telefoon-bediening.jpg" width="1200" height="720" loading="lazy" alt="Het bedieningsscherm van de boot op een telefoon" data-t-alt="alt_telefoon">
-        <h3 data-t="f4_titel">Bediening vanaf je telefoon</h3>
-        <p data-t="f4_tekst">Aan boord via het netwerk van de boot (Offline connect), of van overal via internet als de boot ook internet heeft (Online connect). Beveiligd met een pincode.</p>
+        <h3 data-t="f4_titel">Draadloze updates</h3>
+        <p data-t="f4_tekst">Nieuwe versies komen via WiFi binnen vanaf GitHub, met een stabiel kanaal en een testkanaal. Gaat er iets mis, dan is er bij het opstarten een herstelmenu, zonder USB-kabel.</p>
       </article>
       <article class="kaart">
-        <img src="afbeeldingen/schema-meldingen.jpg" width="1200" height="720" loading="lazy" alt="Schema: de boordcomputer stuurt via internet berichten naar een telefoon" data-t-alt="alt_meldingen">
-        <h3 data-t="f5_titel">Meldingen via WhatsApp</h3>
-        <p data-t="f5_tekst">Bij een alarm, een bericht van een voorbijganger of als teken van leven stuurt BKOS een bericht via CallMeBot (WhatsApp of Signal). Standaard uit; alleen met internet aan boord.</p>
+        <h3 data-t="f5_titel">Online koppeling</h3>
+        <p data-t="f5_tekst">Bedienen vanaf je telefoon: via het eigen WiFi-netwerk van het apparaat, via Bluetooth, of van overal via internet met BKOS Online connect. Beveiligd met een pincode.</p>
       </article>
       <article class="kaart">
-        <img src="afbeeldingen/scherm-apps.jpg" width="800" height="480" loading="lazy" alt="Appscherm met klok, schaakspel, zeeslag en de appwinkel" data-t-alt="alt_apps">
-        <h3 data-t="f6_titel">Apps en draadloze updates</h3>
-        <p data-t="f6_tekst">Een kleine appwinkel met Lua-apps die iedereen kan maken. Nieuwe versies komen draadloos binnen, met een stabiel en een testkanaal en een herstelmenu bij het opstarten.</p>
+        <h3 data-t="f6_titel">Gedeelde gegevens</h3>
+        <p data-t="f6_tekst">BKOS bewaart gegevens zoals tijd, weer en getij met een tijdstempel in een eigen opslag. Apps kunnen die lezen en er hun eigen gegevens in zetten.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section id="downloads" class="blok licht">
+<section id="apps" class="blok donker">
+  <div class="breed apps-in">
+    <div>
+      <h2 data-t="apps_titel">Apps en de appwinkel</h2>
+      <p class="lead" data-t="apps_intro">Wat BKOS doet, kun je uitbreiden met apps. Een app is een klein Lua-script met een manifest. Je installeert apps op het scherm zelf, uit de appwinkel.</p>
+      <ul class="vinkjes">
+        <li data-t="apps_1">Apps draaien in Lua 5.4 in een afgeschermde omgeving: geen toegang tot bestanden, netwerk of het systeem. Alles gaat via de <code>bkos.*</code>-functies voor tekenen, aanraking, IO, gegevens en foto's.</li>
+        <li data-t="apps_2">Je ontwerpt voor één schermmaat; BKOS schaalt de tekening en de aanraking naar het echte scherm.</li>
+        <li data-t="apps_3">Een app kan het hele scherm vragen, de gebruiker kan het apparaat in een app laten opstarten en die app met een pincode vergrendelen. Zo wordt BKOS de basis voor heel andere software, zoals de fotolijst-app.</li>
+        <li data-t="apps_4">De appwinkel is een map in de BKOS-repo. Een nieuwe app bied je aan met een pull request; die wordt automatisch gecontroleerd (manifest, Lua-syntax, verboden functies) en daarna beoordeeld.</li>
+      </ul>
+      <p class="klein" data-t="apps_nu">Nu in de appwinkel:</p>
+      <ul class="apps" id="apps-lijst"><li class="dim" data-t="laden">Laden…</li></ul>
+      <div class="knoppen">
+        <a class="knop hoofd" href="https://github.com/brennyc86/BKOS-NUI/blob/main/docs/BKOS_APP_HANDLEIDING.md" data-t="apps_knop1">Handleiding voor apps</a>
+        <a class="knop rand" href="https://github.com/brennyc86/BKOS-NUI/blob/main/appstore/AANBIEDEN.md" data-t="apps_knop2">Een app aanbieden</a>
+        <a class="knop rand" href="https://github.com/brennyc86/BKOS-NUI/tree/main/appstore/apps" data-t="apps_knop3">Bekijk de apps</a>
+      </div>
+    </div>
+    <div class="code-stapel">
+      <div class="venster">
+        <div class="venster-kop"><span class="stip"></span><span class="stip"></span><span class="stip"></span>
+          <a href="https://github.com/brennyc86/BKOS-NUI/blob/main/appstore/apps/voorbeeld_klok/manifest.json">appstore/apps/voorbeeld_klok/manifest.json</a></div>
+<pre class="codeblok plat"><code>{
+  <span class="t">"id"</span>: <span class="s">"voorbeeld_klok"</span>,
+  <span class="t">"naam"</span>: <span class="s">"Voorbeeld Klok"</span>,
+  <span class="t">"versie"</span>: <span class="s">"1.0.1"</span>,
+  <span class="t">"scherm_b"</span>: 800,
+  <span class="t">"scherm_h"</span>: 480,
+  <span class="t">"vervangt"</span>: -1,
+  <span class="t">"api_versie"</span>: 1
+}</code></pre>
+      </div>
+      <div class="venster">
+        <div class="venster-kop"><span class="stip"></span><span class="stip"></span><span class="stip"></span>
+          <a href="https://github.com/brennyc86/BKOS-NUI/blob/main/appstore/apps/voorbeeld_klok/main.lua">appstore/apps/voorbeeld_klok/main.lua</a></div>
+<pre class="codeblok plat"><code><span class="k">function</span> bkos.draw()
+  bkos.fillScreen(bkos.colors.bg)
+  <span class="k">local</span> timeStr = bkos.data.read(<span class="s">"sys.tijd"</span>) <span class="k">or</span> <span class="s">"--:--"</span>
+  bkos.drawText(bkos.W/2 - 120, 100, timeStr, 8, bkos.colors.cyan)
+<span class="k">end</span>
+
+<span class="k">function</span> bkos.touch(x, y)
+  <span class="c">-- schakel een IO-kanaal op naam</span>
+  bkos.io.toggleName(<span class="s">"salon"</span>)
+  bkos.draw()
+<span class="k">end</span></code></pre>
+      </div>
+      <p class="klein onder-code" data-t="apps_code_noot">Ingekort uit de voorbeeldapp in de repo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="apparaten" class="blok">
   <div class="breed">
-    <h2 data-t="dl_titel">Downloads</h2>
-    <p class="lead" data-t="dl_intro">Alles is gratis. De firmware zet je het makkelijkst op het scherm met de web-installer in Chrome of Edge, via een USB-kabel. Daarna komen updates draadloos binnen.</p>
-    <div class="raster drie">
-      <article class="kaart dl">
-        <h3 data-t="dl1_titel">Web-installer</h3>
-        <p data-t="dl1_tekst">Installeer of herstel BKOS vanuit je browser. Werkt in Chrome of Edge op een computer, via USB.</p>
-        <a class="knop hoofd" href="https://online.bkos.nl/installer/" data-t="dl1_knop">Open de installer</a>
+    <h2 data-t="app_titel">Waar draait BKOS op?</h2>
+    <p class="lead" data-t="app_intro">BKOS is bedoeld voor meer dan één apparaat. Dat is nog in ontwikkeling: op dit moment wordt alleen het 7-inch ESP32-S3-scherm van de Bootcomputer getest en uitgebracht. De andere borden zitten in de code, maar vragen nog knutselwerk.</p>
+    <div class="apparaten-in">
+      <article class="kaart referentie">
+        <img src="afbeeldingen/scherm-huispaneel.jpg" width="800" height="480" loading="lazy" alt="BKOS op de Bootcomputer: het huispaneel met verlichting en apparaten als tegels" data-t-alt="alt_huispaneel">
+        <p class="label" data-t="ref_label">Referentie-hardware</p>
+        <h3 data-t="ref_titel">De Bootcomputer</h3>
+        <p data-t="ref_tekst">Een boordcomputer voor de boot: een 7-inch ESP32-S3-scherm (800 × 480, capacitieve aanraaklaag, PSRAM) met IO-modules voor verlichting en apparaten. BKOS draait erop met schermen voor schakelen, vaarmodus, weer, getij en stroming. Dit is het apparaat waarop BKOS nu wordt ontwikkeld en getest.</p>
+        <div class="knoppen">
+          <a class="knop klein" href="https://bootcomputer.nl/" data-t="ref_knop1">Naar bootcomputer.nl</a>
+          <a class="knop klein rand" href="https://online.bkos.nl/demo/" data-t="ref_knop2">Probeer de demo</a>
+        </div>
       </article>
-      <article class="kaart dl">
-        <h3 data-t="dl2_titel">Firmware 7-inch scherm</h3>
-        <p data-t="dl2_tekst">Laatste stabiele versie als .bin-bestand voor de ESP32-S3 (800 × 480). Dit is het scherm dat nu getest wordt.</p>
-        <p class="versie" id="stabiel-versie"></p>
-        <a class="knop" id="stabiel-link" href="https://github.com/brennyc86/BKOS-NUI/tree/main/firmware" data-t="dl2_knop">Download</a>
-      </article>
-      <article class="kaart dl">
-        <h3 data-t="dl3_titel">Installer voor Windows</h3>
-        <p data-t="dl3_tekst">Een los programma als je liever geen browser gebruikt.</p>
-        <a class="knop" href="https://github.com/brennyc86/BKOS-installer/releases/latest" data-t="dl3_knop">Naar de download</a>
-      </article>
-      <article class="kaart dl">
-        <h3 data-t="dl4_titel">BKOS Online connect</h3>
-        <p data-t="dl4_tekst">De app om je boot via internet te bedienen, als de boot zelf ook internet heeft. Aan boord open je het bedieningsscherm gewoon via het netwerk van de boot.</p>
-        <a class="knop" href="https://online.bkos.nl/" data-t="dl4_knop">Open de app</a>
-      </article>
-      <article class="kaart dl">
-        <h3 data-t="dl5_titel">Appwinkel</h3>
-        <p data-t="dl5_tekst">Apps installeer je op het scherm zelf. Dit staat er nu in:</p>
-        <ul class="apps" id="apps"><li class="dim" data-t="laden">Laden…</li></ul>
-        <a class="knop" href="https://github.com/brennyc86/BKOS-NUI/tree/main/appstore" data-t="dl5_knop">Bekijk de apps</a>
-      </article>
-      <article class="kaart dl">
-        <h3 data-t="dl6_titel">3D-printbare onderdelen</h3>
-        <p data-t="dl6_tekst">Modellen voor onder meer een afdekplaat, als STL-bestand. De printplaten (gerbers) volgen zodra ze klaar zijn.</p>
-        <a class="knop" href="https://github.com/brennyc86/3d-modellen/tree/main/afdekplaat-scheepsopening" data-t="dl6_knop">Bekijk de bestanden</a>
-      </article>
+      <div>
+        <div class="tabel-wrap">
+          <table class="borden">
+            <thead><tr><th data-t="tb_bord">Bord</th><th data-t="tb_scherm">Scherm</th><th data-t="tb_status">Status</th></tr></thead>
+            <tbody>
+              <tr class="nu"><td>ESP32-S3 7"</td><td>800 × 480</td><td data-t="st_s3">getest, stabiele versies</td></tr>
+              <tr><td>ESP32 WROOM <span class="dim" data-t="tb_ioboard">(IO-board)</span></td><td>240 × 320</td><td data-t="st_ander">in de code, vraagt werk</td></tr>
+              <tr><td>CYD 2,8" <span class="dim">(ESP32-2432S028R)</span></td><td>240 × 320</td><td data-t="st_ander">in de code, vraagt werk</td></tr>
+              <tr><td>CYD 4" <span class="dim" data-t="tb_liggend">liggend</span></td><td>480 × 320</td><td data-t="st_ander">in de code, vraagt werk</td></tr>
+              <tr><td>CYD 4" <span class="dim" data-t="tb_staand">staand</span></td><td>320 × 480</td><td data-t="st_ander">in de code, vraagt werk</td></tr>
+              <tr><td>Raspberry Pi Pico W</td><td>240 × 320</td><td data-t="st_ander">in de code, vraagt werk</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="klein dim" data-t="tb_noot">Ook voor de andere borden zijn eerder stabiele versies uitgebracht; sinds versie 0.2.3 alleen nog voor de ESP32-S3. De automatische build probeert bij elke wijziging alle zes; op dit moment slaagt die alleen voor de ESP32-S3.</p>
+        <h3 class="tussen" data-t="hw_titel">Hoe BKOS de hardware apart houdt</h3>
+        <ul class="vinkjes">
+          <li data-t="hw_1">Alles wat per bord verschilt (schermmaat, pinnen, aanraaklaag, IO-bus) staat op één plek: <code>platform.h</code>.</li>
+          <li data-t="hw_2">Scherm, aanraaklaag en IO hebben elk een eigen stuurprogramma; het bestandssysteem wordt per bord gekozen.</li>
+          <li data-t="hw_3">Kleine schermen (240 × 320 en 320 × 480 staand) krijgen een compacte indeling van de interface.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="venster licht-venster">
+      <div class="venster-kop"><span class="stip"></span><span class="stip"></span><span class="stip"></span>
+        <a href="https://github.com/brennyc86/BKOS-NUI/blob/main/BKOS_NUI/platform.h">BKOS_NUI/platform.h</a></div>
+<pre class="codeblok plat"><code><span class="c">// Ondersteunde targets:</span>
+<span class="c">//   PLATFORM_ESP32  — ESP32-S3, 800×480 RGB panel, PSRAM, GT911 touch</span>
+<span class="c">//   PLATFORM_PICO   — RP2040/RP2350 (Pico W), 240×320 SPI display, XPT2046</span>
+<span class="c">//   PLATFORM_WROOM  — ESP32 WROOM32, custom IO board, 240×320 ILI9341 + ATtiny3217</span>
+<span class="c">//   PLATFORM_CYD28  — ESP32-2432S028R ("CYD"), 240×320 ILI9341, XPT2046</span>
+<span class="c">//   PLATFORM_CYD40H — ESP32 4" CYD, 480×320 ST7796 liggend, XPT2046 (aparte VSPI)</span>
+<span class="c">//   PLATFORM_CYD40V — ESP32 4" CYD, 320×480 ST7796 staand,  XPT2046 (aparte VSPI)</span>
+
+<span class="c">// SCREEN_SMALL: compacte 240×320 / 320×480 portret UI</span>
+<span class="k">#define</span> SCREEN_SMALL (PLATFORM_PICO || PLATFORM_WROOM || PLATFORM_CYD28 || PLATFORM_CYD40V)</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="installeren" class="blok licht">
+  <div class="breed">
+    <h2 data-t="dl_titel">Installeren</h2>
+    <p class="lead" data-t="dl_intro">Alles is gratis. BKOS zet je het makkelijkst op een bord met de web-installer in Chrome of Edge, via een USB-kabel: kies het bord, de software en de versie. Daarna komen updates draadloos binnen.</p>
+    <div class="installeren-in">
+      <figure class="foto-kader">
+        <img src="afbeeldingen/installer-borden.jpg" width="1218" height="714" loading="lazy" alt="De web-installer: kies eerst het bord (ESP32-S3, WROOM, drie CYD-varianten of Pico W) en daarna de software" data-t-alt="alt_installer">
+        <figcaption class="klein dim" data-t="installer_onderschrift">De web-installer begint met de keuze van het bord.</figcaption>
+      </figure>
+      <div class="raster twee-kol">
+        <article class="kaart dl">
+          <h3 data-t="dl1_titel">Web-installer</h3>
+          <p data-t="dl1_tekst">Installeer of herstel BKOS vanuit je browser. Werkt in Chrome of Edge op een computer, via USB.</p>
+          <a class="knop hoofd" href="https://online.bkos.nl/installer/" data-t="dl1_knop">Open de installer</a>
+        </article>
+        <article class="kaart dl">
+          <h3 data-t="dl2_titel">Firmware ESP32-S3</h3>
+          <p data-t="dl2_tekst">Laatste stabiele versie als .bin-bestand voor het 7-inch scherm (800 × 480).</p>
+          <p class="versie" id="stabiel-versie"></p>
+          <a class="knop" id="stabiel-link" href="https://github.com/brennyc86/BKOS-NUI/tree/main/firmware" data-t="dl2_knop">Download</a>
+        </article>
+        <article class="kaart dl">
+          <h3 data-t="dl3_titel">Installer voor Windows</h3>
+          <p data-t="dl3_tekst">Een los programma als je liever geen browser gebruikt.</p>
+          <a class="knop" href="https://github.com/brennyc86/BKOS-installer/releases/latest" data-t="dl3_knop">Naar de download</a>
+        </article>
+        <article class="kaart dl">
+          <h3 data-t="dl4_titel">BKOS Online connect</h3>
+          <p data-t="dl4_tekst">De app om een apparaat met BKOS via Bluetooth of via internet te bedienen. Voor internet moet het apparaat zelf ook online zijn.</p>
+          <a class="knop" href="https://online.bkos.nl/" data-t="dl4_knop">Open de app</a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -142,7 +249,7 @@
 <section id="code" class="blok donker">
   <div class="breed">
     <h2 data-t="code_titel">Kijk mee in de code</h2>
-    <p class="lead" data-t="code_intro">De broncode van BKOS staat openbaar op GitHub. Je kunt alles inzien, volgen wat er verandert en zelf aanpassen voor eigen, niet-commercieel gebruik.</p>
+    <p class="lead" data-t="code_intro">De broncode van BKOS is openbaar in te zien op GitHub. Je kunt alles lezen, volgen wat er verandert en het aanpassen voor eigen, niet-commercieel gebruik.</p>
     <div class="code-raster">
       <div class="venster">
         <div class="venster-kop"><span class="stip"></span><span class="stip"></span><span class="stip"></span>
@@ -157,16 +264,16 @@
     </div>
     <div class="raster vier repos">
       <a class="repo" href="https://github.com/brennyc86/BKOS-NUI">
-        <strong>BKOS-NUI</strong><span data-t="repo_nui">De firmware: alles wat op het scherm draait, plus de appwinkel en de apps.</span>
+        <strong>BKOS-NUI</strong><span data-t="repo_nui">BKOS zelf: de hardwarelaag, de schermen en diensten, de Lua-runtime, de appwinkel en de web-installer.</span>
       </a>
       <a class="repo" href="https://github.com/brennyc86/BKOS-installer">
         <strong>BKOS-installer</strong><span data-t="repo_installer">De installer voor Windows: herkent de chip en flasht via USB of WiFi.</span>
       </a>
       <a class="repo" href="https://github.com/brennyc86/BKOSS">
-        <strong>BKOSS</strong><span data-t="repo_bkoss">De seriële brug tussen het scherm en de IO-modules (ATtiny1616/3217).</span>
+        <strong>BKOSS</strong><span data-t="repo_bkoss">De seriële brug naar de IO-modules (ATtiny1616/3217), waarmee BKOS kanalen schakelt en leest.</span>
       </a>
-      <a class="repo" href="https://github.com/brennyc86/BKOS-NUI/blob/main/docs/BKOS_APP_HANDLEIDING.md">
-        <strong data-t="repo_apps_titel">Zelf een app maken</strong><span data-t="repo_apps">De handleiding voor Lua-apps voor de appwinkel.</span>
+      <a class="repo" href="https://github.com/BrendanKoster86/BaseKOS">
+        <strong>BaseKOS</strong><span data-t="repo_basekos">Het kale fundament van BKOS4, om zelf software op te bouwen.</span>
       </a>
     </div>
     <p class="klein"><a href="https://github.com/brennyc86/BKOS-NUI/issues" data-t="issues">Fout gevonden of een idee? Maak een issue aan op GitHub.</a></p>
@@ -176,7 +283,7 @@
 <section id="geschiedenis" class="blok">
   <div class="breed">
     <h2 data-t="gesch_titel">Eerdere versies</h2>
-    <p class="lead" data-t="gesch_intro">BKOS bestaat al langer dan het huidige scherm. De eerdere versies staan op een tweede GitHub-account en zijn nog steeds in te zien.</p>
+    <p class="lead" data-t="gesch_intro">BKOS was vanaf het begin bedoeld voor meer dan één bord. De eerdere versies staan op een tweede GitHub-account en zijn nog steeds in te zien.</p>
     <ol class="tijdlijn">
       <li>
         <div class="tl-kop"><h3>BKOS3</h3><span class="tl-datum">2024</span></div>
@@ -185,12 +292,12 @@
       </li>
       <li>
         <div class="tl-kop"><h3>BKOS4</h3><span class="tl-datum">2025–2026</span></div>
-        <p data-t="bkos4_tekst">Versie 4, met als doel naast de Pico ook de ESP32 te ondersteunen, waaronder de CYD (ESP32-2432S028R) en de grotere 4,3- en 7-inch schermen met de ESP32-S3. Met apps voor exterieur en morse, spelletjes en de eerste updates via GitHub. BKOS4 bleef een werkversie; de huidige firmware is eruit voortgekomen.</p>
+        <p data-t="bkos4_tekst">Versie 4, met als doel naast de Pico ook de ESP32 te ondersteunen, waaronder de CYD (ESP32-2432S028R) en de grotere 4,3- en 7-inch schermen met de ESP32-S3. Met apps voor exterieur en morse, spelletjes en de eerste updates via GitHub. BKOS4 bleef een werkversie; de huidige versie is eruit voortgekomen.</p>
         <a class="knop klein rand" href="https://github.com/BrendanKoster86/BKOS4" data-t="bekijk_github">Bekijk op GitHub</a>
       </li>
       <li class="nu">
         <div class="tl-kop"><h3>BKOS-NUI</h3><span class="tl-datum" id="tl-BKOS-NUI" data-t="nu">nu</span></div>
-        <p data-t="nui_tekst">De huidige versie: BKOS4 opnieuw opgebouwd in losse delen (hardware, schermen en gegevens apart). Gericht op het 7-inch ESP32-S3-scherm, met IO-modules, telefoonbediening, meldingen, apps en draadloze updates.</p>
+        <p data-t="nui_tekst">De huidige versie: BKOS4 opnieuw opgebouwd in losse delen, met de hardware apart van de schermen en de gegevens. Met Lua-apps en een appwinkel, gekoppelde apparaten, een online koppeling en draadloze updates. De ontwikkeling richt zich nu op het 7-inch ESP32-S3-scherm; de kleinere borden komen later weer aan de beurt.</p>
         <a class="knop klein rand" href="https://github.com/brennyc86/BKOS-NUI" data-t="bekijk_github">Bekijk op GitHub</a>
       </li>
     </ol>
@@ -200,8 +307,8 @@
 <section id="zelf" class="blok licht">
   <div class="breed zelf">
     <div>
-      <h2 data-t="zelf_titel">Zelf software maken: begin bij BaseKOS</h2>
-      <p class="lead" data-t="zelf_intro">Wil je zelf software schrijven voor de hardware van de boordcomputer? BaseKOS is een uitgeklede basis van BKOS4: alleen het fundament, zonder schermen en apps.</p>
+      <h2 data-t="zelf_titel">Liever helemaal zelf bouwen? Begin bij BaseKOS</h2>
+      <p class="lead" data-t="zelf_intro">Wil je geen app maken, maar eigen software voor zo'n bord schrijven? BaseKOS is een uitgeklede basis van BKOS4: alleen het fundament, zonder schermen en apps.</p>
       <ul class="vinkjes">
         <li data-t="zelf_1">Kies je hardware met één instelling: Raspberry Pi Pico, de ESP32, de CYD of de 4,3- en 7-inch ESP32-S3-schermen.</li>
         <li data-t="zelf_2">Code voor het scherm, de aanraaklaag, de IO, WiFi en updates zit er al in.</li>
@@ -209,7 +316,7 @@
       </ul>
       <div class="knoppen">
         <a class="knop hoofd" href="https://github.com/BrendanKoster86/BaseKOS" data-t="zelf_knop">BaseKOS op GitHub</a>
-        <a class="knop rand" href="https://github.com/brennyc86/BKOS-NUI/blob/main/docs/BKOS_APP_HANDLEIDING.md" data-t="zelf_knop2">Of maak een app voor BKOS</a>
+        <a class="knop rand" href="#apps" data-t="zelf_knop2">Of maak een app voor BKOS</a>
       </div>
     </div>
     <pre class="codeblok" aria-label="Fragment uit BaseKOS4.ino"><code><span class="c">// BaseKOS4.ino</span>
@@ -239,7 +346,7 @@
     </div>
     <div>
       <h2 data-t="disc_titel">Disclaimer</h2>
-      <p data-t="disc_tekst">BKOS is in ontwikkeling en wordt nog getest. Gebruik is op eigen risico. Het is geen vervanging van goedgekeurde navigatie- of veiligheidsapparatuur. Werk aan de elektrische installatie van je boot laat je bij twijfel over aan een vakman.</p>
+      <p data-t="disc_tekst">BKOS is in ontwikkeling en wordt nog getest. Gebruik is op eigen risico. BKOS kan apparaten schakelen: werk aan een elektrische installatie laat je bij twijfel over aan een vakman. Aan boord is het geen vervanging van goedgekeurde navigatie- of veiligheidsapparatuur.</p>
     </div>
   </div>
 </section>
@@ -248,7 +355,7 @@
 
 <footer class="voet">
   <div class="breed voet-in">
-    <p data-t="voet">BKOS is een niet-commercieel project van Brendan Koster en de firmware van de <a href="https://bootcomputer.nl/">Bootcomputer</a>.</p>
+    <p data-t="voet">BKOS is een niet-commercieel project van Brendan Koster. De <a href="https://bootcomputer.nl/">Bootcomputer</a> is de boordcomputer die op BKOS draait.</p>
     <p class="klein" data-t="privacy">Deze site gebruikt geen cookies en geen tracking. De lijsten met wijzigingen, versies en apps haalt je browser rechtstreeks op bij GitHub.</p>
   </div>
 </footer>

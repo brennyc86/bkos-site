@@ -180,6 +180,56 @@ p { margin: 0 0 1em; }
 .codeblok .s { color: var(--goud); }
 .codeblok .t { color: #8fc3e8; }
 
+/* lagen (opbouw van BKOS) */
+.lagen { display: grid; gap: 6px; max-width: 820px; margin: 0 0 40px; }
+.laag { display: flex; gap: 16px; align-items: baseline; padding: 13px 18px; border-radius: 10px; border: 1px solid var(--lijn); background: var(--papier); }
+.laag strong { flex: none; width: 140px; font-family: var(--mono); color: var(--groen-donker); }
+.laag span { color: var(--dim); font-size: .95rem; }
+.laag.l-apps { margin: 0 48px; }
+.laag.l-os { margin: 0 24px; background: var(--groen); border-color: var(--groen); }
+.laag.l-os strong { color: var(--goud); }
+.laag.l-os span { color: #dfe6dc; }
+.laag.l-bord { background: var(--wit); border-style: dashed; }
+
+/* apps */
+.apps-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+.blok.donker .vinkjes li::before { border-color: var(--goud); }
+.blok.donker code, .vinkjes code { font-family: var(--mono); font-size: .88em; }
+.blok.donker code { color: var(--goud); }
+.blok.donker .apps li { background: rgba(255, 255, 255, .06); border-color: rgba(216, 196, 142, .25); color: #e8e2cf; }
+.blok.donker .apps li.dim { background: none; color: #7f9487; }
+.blok.donker .knop.rand { color: var(--goud); }
+.blok.donker .knop.hoofd, .blok.donker .knop.hoofd:hover { color: var(--groen-donker); }
+.code-stapel { display: grid; gap: 16px; min-width: 0; }
+.codeblok.plat { border-radius: 0; box-shadow: none; padding: 16px 18px; font-size: .84rem; }
+.onder-code { color: #7f9487; margin: 0; }
+
+/* apparaten */
+.apparaten-in { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; margin-bottom: 32px; }
+.referentie .label { color: var(--goud-donker); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; margin: 0 0 .3em; }
+.referentie .knoppen { margin-top: 4px; }
+.referentie .knop.rand { color: var(--groen); }
+.referentie .knop.rand:hover { background: var(--papier); }
+.tabel-wrap { overflow-x: auto; border: 1px solid var(--lijn); border-radius: var(--rond); margin-bottom: 10px; }
+.borden { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.borden th, .borden td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+.borden th { background: var(--papier); color: var(--groen-donker); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.borden tr:last-child td { border-bottom: 0; }
+.borden td:nth-child(2) { font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
+.borden td:last-child { color: var(--dim); }
+.borden tr.nu td { background: #eef3ee; }
+.borden tr.nu td:last-child { color: var(--groen); font-weight: 600; }
+.tussen { margin-top: 26px; }
+.licht-venster { background: #0a1a12; }
+.licht-venster .codeblok { font-size: .8rem; }
+
+/* installeren */
+.installeren-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start; }
+.foto-kader { margin: 0; }
+.foto-kader img { border-radius: var(--rond); box-shadow: var(--schaduw); border: 1px solid var(--lijn); }
+.foto-kader figcaption { margin-top: 8px; }
+.raster.twee-kol { grid-template-columns: 1fr 1fr; }
+
 /* voet */
 .voet { background: var(--groen-donker); color: #b7c4b9; padding: 34px 0; font-size: .93rem; }
 .voet a { color: var(--goud); }
@@ -190,6 +240,7 @@ p { margin: 0 0 1em; }
   .raster.drie { grid-template-columns: 1fr 1fr; }
   .raster.vier { grid-template-columns: 1fr 1fr; }
   .code-raster { grid-template-columns: 1fr; }
+  .apps-in, .apparaten-in, .installeren-in { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
   .held { padding: 40px 0 48px; }
@@ -209,5 +260,12 @@ p { margin: 0 0 1em; }
   .blok { padding: 52px 0; }
   .knoppen .knop { flex: 1 1 auto; text-align: center; }
   .commits .wanneer { display: none; }
+  .raster.twee-kol { grid-template-columns: 1fr; }
+  .laag { flex-direction: column; gap: 2px; padding: 11px 14px; }
+  .laag strong { width: auto; }
+  .laag.l-apps { margin: 0 20px; }
+  .laag.l-os { margin: 0 10px; }
+  .borden th, .borden td { padding: 8px 10px; }
+  .borden td:nth-child(2) { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
