@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer (in test) · BKOS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2419">
+<link rel="icon" href="../afbeeldingen/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stijl.css">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js"></script>
+</head>
+<body data-pagina="installeren">
+
+<div class="banner" data-t="i_banner">Deze installer wordt nog getest. Gebruik voor BKOS-NUI liever de <a href="https://online.bkos.nl/installer/">vertrouwde web-installer</a>.</div>
+
+<header class="kop">
+  <div class="breed kop-in">
+    <a class="merk" href="../" aria-label="BKOS"><img src="../afbeeldingen/logo.svg" alt="" width="66" height="22"><span>BKOS</span></a>
+    <nav class="menu" id="menu">
+      <a href="../downloads/" data-t="nav_downloads">Downloads</a>
+      <a href="../ontwikkelaars/" data-t="nav_zelf">Zelf bouwen</a>
+      <a href="https://github.com/brennyc86/BKOS-NUI" data-t="nav_code">Code</a>
+      <a href="https://bootcomputer.nl/" data-t="nav_hardware">Hardware</a>
+    </nav>
+    <div class="kop-rechts">
+      <button class="taal" id="taalknop" type="button" aria-label="Switch to English">EN</button>
+      <button class="menuknop" id="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="paginakop">
+  <div class="breed">
+    <div class="kop2"><h1 data-t="i_titel">Installeren via de browser</h1></div>
+    <p class="lead"><span class="label test" data-t="i_test">in test</span> <span data-t="i_intro">Voor BKOS-NUI, BKOS4 en BKOS3. Werkt in Chrome of Edge op een computer, met een USB-kabel.</span></p>
+  </div>
+</section>
+
+<div class="breed smal">
+  <section class="stap">
+    <h2 data-t="i_s1">1. Software</h2>
+    <div class="keuzes" id="kies-software"><span class="dim" data-t="laden">Laden…</span></div>
+  </section>
+
+  <section class="stap">
+    <h2 data-t="i_s2">2. Bord</h2>
+    <div class="keuzes" id="kies-bord"><span class="dim" data-t="i_eerst_software">Kies eerst de software.</span></div>
+  </section>
+
+  <section class="stap">
+    <h2 data-t="i_s3">3. Versie</h2>
+    <select id="kies-versie" disabled><option>—</option></select>
+    <div id="nui-modus" class="verborgen" style="margin-top:14px">
+      <label><input type="radio" name="modus" value="bijwerken" checked> <span data-t="i_bijwerken">Bijwerken: alleen het programma, instellingen blijven staan</span></label><br>
+      <label><input type="radio" name="modus" value="schoon"> <span data-t="i_schoon">Schone installatie: ook bootloader en partitietabel, wist alles (nodig bij een overstap vanaf BKOS4)</span></label>
+    </div>
+  </section>
+
+  <section class="stap">
+    <h2 data-t="i_s4">4. Installeren</h2>
+    <div id="esp-zone">
+      <esp-web-install-button id="esp-knop">
+        <button slot="activate" class="knop" id="flash-knop" disabled data-t="i_knop">Verbinden en installeren</button>
+        <span slot="unsupported" class="dim" data-t="i_geen_usb">Deze browser kan niet via USB installeren. Gebruik Chrome of Edge op een computer.</span>
+      </esp-web-install-button>
+      <p class="klein dim" id="wis-noot" hidden data-t="i_wis_noot">Vink in het volgende venster het wissen van het apparaat aan. Deze software gebruikt een andere geheugenindeling dan wat er nu op staat.</p>
+      <ul class="delen" id="delen"></ul>
+    </div>
+    <div id="pico-zone" class="verborgen">
+      <a class="knop" id="uf2-knop" href="#" data-t="i_uf2">Download het .uf2-bestand</a>
+      <p class="klein dim" style="margin-top:12px" data-t="i_pico_hoe">Houd de BOOTSEL-knop op de Pico W ingedrukt en sluit hem aan via USB. Sleep het bestand naar de schijf <code>RPI-RP2</code>; de Pico start vanzelf opnieuw op.</p>
+    </div>
+    <p id="status" class="dim"></p>
+  </section>
+
+  <p class="klein dim" style="margin:24px 0 48px" data-t="i_lijst">De lijst met software en versies staat in <a href="software.json">software.json</a>. Een nieuwe versie toevoegen is één regel erbij.</p>
+</div>
+</main>
+
+<footer class="voet">
+  <div class="breed">
+    <p data-t="voet">BKOS is een niet-commercieel project van Brendan Koster. De hardware staat op <a href="https://bootcomputer.nl/">bootcomputer.nl</a>, de code op <a href="https://github.com/brennyc86/BKOS-NUI">GitHub</a>.</p>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+<script src="installer.js"></script>
+</body>
+</html>

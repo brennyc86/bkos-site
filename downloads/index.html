@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads · BKOS</title>
+<meta name="description" content="Download BKOS: de huidige versie BKOS-NUI en de eerdere versies BKOS4 en BKOS3.">
+<meta name="theme-color" content="#0f2419">
+<link rel="icon" href="../afbeeldingen/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stijl.css">
+</head>
+<body data-pagina="downloads">
+
+<div class="banner" data-t="banner">In testfase. BKOS is een niet-commercieel hobbyproject. Gebruik is op eigen risico.</div>
+
+<header class="kop">
+  <div class="breed kop-in">
+    <a class="merk" href="../" aria-label="BKOS"><img src="../afbeeldingen/logo.svg" alt="" width="66" height="22"><span>BKOS</span></a>
+    <nav class="menu" id="menu">
+      <a href="./" aria-current="page" data-t="nav_downloads">Downloads</a>
+      <a href="../ontwikkelaars/" data-t="nav_zelf">Zelf bouwen</a>
+      <a href="https://github.com/brennyc86/BKOS-NUI" data-t="nav_code">Code</a>
+      <a href="https://bootcomputer.nl/" data-t="nav_hardware">Hardware</a>
+    </nav>
+    <div class="kop-rechts">
+      <button class="taal" id="taalknop" type="button" aria-label="Switch to English">EN</button>
+      <button class="menuknop" id="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="paginakop">
+  <div class="breed">
+    <h1 data-t="d_titel">Downloads</h1>
+    <p class="lead" data-t="d_intro">Alles is gratis. Kies de versie die bij je scherm past. Je installeert via USB, met de web-installer in Chrome of Edge of met esptool.</p>
+  </div>
+</section>
+
+<div class="breed">
+
+<!-- ======================= BKOS-NUI ======================= -->
+<section class="software" id="nui">
+  <div class="kop2"><h2>BKOS-NUI</h2><span class="label" data-t="d_huidig">huidige versie</span></div>
+  <p class="lead" data-t="d_nui_intro">Voor het 7-inch ESP32-S3-scherm (ESP32-8048S070C, 800 × 480). Daarna komen updates draadloos binnen.</p>
+  <div class="knoppen">
+    <a class="knop" href="https://online.bkos.nl/installer/" data-t="d_nui_installer">Web-installer</a>
+    <a class="knop rand" href="https://github.com/brennyc86/BKOS-installer/releases/latest" data-t="d_nui_windows">Installer voor Windows</a>
+  </div>
+
+  <h3 class="klein" style="margin-top:28px" data-t="d_stabiel">Stabiele versies</h3>
+  <div class="tabel-wrap">
+    <table class="lijst">
+      <thead><tr><th data-t="d_th_versie">Versie</th><th data-t="d_th_datum">Datum</th><th data-t="d_th_bestand">Bestand</th></tr></thead>
+      <tbody id="nui-s3"><tr><td colspan="3" class="dim" data-t="laden">Laden…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="klein dim" data-t="d_nui_bin">Het .bin-bestand is het programma zelf (adres 0x10000). Op een apparaat dat al BKOS-NUI heeft, is dat genoeg. Voor een nieuw apparaat of een overstap vanaf BKOS4 gebruik je de web-installer met een volledige herinstallatie; die zet ook de bootloader en de partitietabel neer.</p>
+
+  <details>
+    <summary class="klein" data-t="d_nui_ander">Oudere versies voor andere borden</summary>
+    <p class="klein dim" style="margin-top:10px" data-t="d_nui_ander_tekst">BKOS-NUI is in de code opgezet voor zes borden. Tot versie 0.2.2 zijn ook bestanden voor andere borden uitgebracht. Daarna alleen nog voor de ESP32-S3: de ontwikkeling richt zich nu op het 7-inch scherm en de build voor de Raspberry Pi Pico compileert op dit moment niet.</p>
+    <div class="tabel-wrap">
+      <table class="lijst">
+        <thead><tr><th data-t="d_th_versie">Versie</th><th data-t="d_th_datum">Datum</th><th data-t="d_th_borden">Borden</th></tr></thead>
+        <tbody id="nui-ander"><tr><td colspan="3" class="dim" data-t="laden">Laden…</td></tr></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- ======================= BKOS4 ======================= -->
+<section class="software" id="bkos4">
+  <div class="kop2"><h2>BKOS4</h2><span class="label">2025–2026</span></div>
+  <p class="lead" data-t="d_b4_intro">BKOS4 is opgezet om op veel verschillende ESP32-configuraties te draaien, zonder de Raspberry Pi Pico los te laten. Kant-en-klare bestanden zijn er voor het 7-inch scherm (ESP32-8048S070C).</p>
+
+  <div class="tabel-wrap">
+    <table class="lijst">
+      <thead><tr><th data-t="d_th_versie">Versie</th><th data-t="d_th_bestanden">Bestanden</th></tr></thead>
+      <tbody id="b4-lijst"></tbody>
+    </table>
+  </div>
+
+  <div class="opmerking">
+    <p data-t="d_b4_noot">BKOS4 gebruikt een andere indeling van het geheugen dan BKOS-NUI. Schrijf daarom alle drie de bestanden en wis eerst het geheugen. Bij de eerste start opent BKOS4 een WiFi-netwerk <code>BKOS4</code> om je eigen WiFi in te stellen. Met WiFi kan BKOS4 zichzelf bijwerken naar de nieuwste BKOS4-versie.</p>
+  </div>
+<pre class="codeblok"><code><span class="c"># esptool (Python), 4.T260312</span>
+esptool.py --chip esp32s3 erase_flash
+esptool.py --chip esp32s3 write_flash \
+  0x0     BKOS4.ino.bootloader.bin \
+  0x8000  BKOS4.ino.partitions.bin \
+  0x10000 BKOS4.ino.bin</code></pre>
+  <p class="klein dim" data-t="d_b4_test">Installeren vanuit de browser kan straks ook met de <a href="../installeren/?software=bkos4">nieuwe installer</a>. Die wordt nog getest.</p>
+  <p class="klein dim" data-t="d_b4_ander">Andere configuraties (Raspberry Pi Pico, ESP32 op de eigen printplaat, CYD, 4,3 inch) bouw je zelf in de Arduino IDE: kies het bord met <code>HARDWARE</code> bovenin <code>BKOS4.ino</code>, zoals beschreven in de README.</p>
+  <div class="knoppen">
+    <a class="knop rand klein" href="https://github.com/BrendanKoster86/BKOS4" data-t="d_code">Code op GitHub</a>
+  </div>
+</section>
+
+<!-- ======================= BKOS3 ======================= -->
+<section class="software" id="bkos3">
+  <div class="kop2"><h2>BKOS3</h2><span class="label">2024</span></div>
+  <p class="lead" data-t="d_b3_intro">Voor de Raspberry Pi Pico W op de eigen printplaat, met een 2,8-inch scherm (ILI9341, 240 × 320).</p>
+  <div class="tabel-wrap">
+    <table class="lijst">
+      <thead><tr><th data-t="d_th_versie">Versie</th><th data-t="d_th_bestand">Bestand</th></tr></thead>
+      <tbody>
+        <tr><td>3.240904</td><td><a href="https://raw.githubusercontent.com/BrendanKoster86/BKOS3/1fdc7265d8eb20574c6983e06621ba9af9a64c4d/build/rp2040.rp2040.rpipicow/BKOS3.ino.uf2">BKOS3.ino.uf2</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="klein dim" data-t="d_b3_hoe">Installeren: houd de BOOTSEL-knop op de Pico W ingedrukt en sluit hem aan via USB. Er verschijnt een schijf <code>RPI-RP2</code>. Sleep het .uf2-bestand erop; de Pico start vanzelf opnieuw op.</p>
+  <div class="knoppen">
+    <a class="knop rand klein" href="https://github.com/BrendanKoster86/BKOS3" data-t="d_code">Code op GitHub</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="voet">
+  <div class="breed">
+    <p data-t="voet">BKOS is een niet-commercieel project van Brendan Koster. De hardware staat op <a href="https://bootcomputer.nl/">bootcomputer.nl</a>, de code op <a href="https://github.com/brennyc86/BKOS-NUI">GitHub</a>.</p>
+    <p class="klein" data-t="privacy">Geen cookies, geen tracking. Versie-informatie haalt je browser rechtstreeks op bij GitHub.</p>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

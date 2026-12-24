@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zelf bouwen · BKOS</title>
+<meta name="description" content="Uitleg over de functies van BKOS voor het aansturen van scherm, aanraaklaag en IO, om zelf een BKOS-versie of app te maken.">
+<meta name="theme-color" content="#0f2419">
+<link rel="icon" href="../afbeeldingen/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../stijl.css">
+</head>
+<body data-pagina="ontwikkelaars">
+
+<div class="banner" data-t="banner">In testfase. BKOS is een niet-commercieel hobbyproject. Gebruik is op eigen risico.</div>
+
+<header class="kop">
+  <div class="breed kop-in">
+    <a class="merk" href="../" aria-label="BKOS"><img src="../afbeeldingen/logo.svg" alt="" width="66" height="22"><span>BKOS</span></a>
+    <nav class="menu" id="menu">
+      <a href="../downloads/" data-t="nav_downloads">Downloads</a>
+      <a href="./" aria-current="page" data-t="nav_zelf">Zelf bouwen</a>
+      <a href="https://github.com/brennyc86/BKOS-NUI" data-t="nav_code">Code</a>
+      <a href="https://bootcomputer.nl/" data-t="nav_hardware">Hardware</a>
+    </nav>
+    <div class="kop-rechts">
+      <button class="taal" id="taalknop" type="button" aria-label="Switch to English">EN</button>
+      <button class="menuknop" id="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="paginakop">
+  <div class="breed">
+    <h1 data-t="o_titel">Zelf bouwen met BKOS</h1>
+    <p class="lead" data-t="o_intro">Hoe BKOS het scherm, de aanraaklaag en de IO-modules aanstuurt, zodat je zelf een app of een eigen versie kunt maken. Alles hieronder komt uit de code; de functienamen zijn Nederlands, net als in de code.</p>
+  </div>
+</section>
+
+<div class="breed smal">
+
+<section class="blok">
+  <h2 data-t="o_route_titel">Drie manieren</h2>
+  <div class="routes">
+    <div>
+      <h3 data-t="o_r1_titel">Een app maken</h3>
+      <p data-t="o_r1_tekst">Een klein Lua-script dat binnen BKOS-NUI draait, met een vaste set functies. Het makkelijkst om mee te beginnen.</p>
+      <a href="#lua" data-t="o_naar">Lees meer</a>
+    </div>
+    <div>
+      <h3 data-t="o_r2_titel">BKOS-NUI aanpassen</h3>
+      <p data-t="o_r2_tekst">De huidige versie, met de hardware per bord op één plek. Voor wie BKOS zelf wil veranderen.</p>
+      <a href="#nui" data-t="o_naar">Lees meer</a>
+    </div>
+    <div>
+      <h3 data-t="o_r3_titel">Beginnen bij BaseKOS</h3>
+      <p data-t="o_r3_tekst">Het kale fundament van BKOS4: scherm, aanraking, IO, WiFi en updates, zonder schermen en apps.</p>
+      <a href="#basekos" data-t="o_naar">Lees meer</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BaseKOS / BKOS4 ============ -->
+<section class="blok api" id="basekos">
+  <h2 data-t="o_b_titel">BaseKOS en BKOS4: de hardwarefuncties</h2>
+  <p data-t="o_b_intro">BaseKOS is BKOS4 zonder de schermen en apps. Je kiest het bord met één regel, roept in <code>setup()</code> en <code>loop()</code> twee functies aan en bouwt de rest zelf. Het voorbeeld in BaseKOS doet bijna niets: een tik op het scherm verandert de helderheid.</p>
+<pre class="codeblok"><code><span class="c">// BaseKOS4.ino</span>
+#define HARDWARE 5
+#include "parameters.h"
+#include "hardware.h"
+
+void setup() {
+  hw_setup();   <span class="c">// scherm, aanraking, IO-instellingen, WiFi, updates</span>
+}
+
+void loop() {
+  hw_loop();    <span class="c">// aanraking lezen, schermtimer, updates</span>
+  <span class="c">// jouw code</span>
+}</code></pre>
+
+  <h3 data-t="o_b_bord">Het bord kiezen</h3>
+  <div class="tabel-wrap">
+    <table class="lijst">
+      <thead><tr><th>HARDWARE</th><th data-t="o_th_bord">Bord</th><th data-t="o_th_arduino">In de Arduino IDE</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td class="tekst">Raspberry Pi Pico (2) + ESP8266-01</td><td class="tekst">Raspberry Pi Pico</td></tr>
+        <tr><td>1</td><td class="tekst">Raspberry Pi Pico (2) W</td><td class="tekst">Raspberry Pi Pico W</td></tr>
+        <tr><td>2</td><td class="tekst">ESP32-2432S028R (CYD)</td><td class="tekst">ESP32 WROOM DA Module</td></tr>
+        <tr><td>3</td><td class="tekst" data-t="o_hw3">ESP32 (38 pinnen) op de eigen printplaat</td><td class="tekst">ESP32 Dev Module</td></tr>
+        <tr><td>4</td><td class="tekst">ESP32-8048S043C (4,3")</td><td class="tekst">ESP32S3 Dev Module, OPI PSRAM, 16 MB</td></tr>
+        <tr><td>5</td><td class="tekst">ESP32-8048S070C (7")</td><td class="tekst">ESP32S3 Dev Module, OPI PSRAM, 16 MB</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="klein dim" data-t="o_b_bord_noot">BKOS4 kent alle zes. In BaseKOS zijn de instellingen nu alleen voor 5 (7 inch) uitgewerkt; voor de andere borden staan ze in BKOS4 (<code>hardware.h</code>, <code>hw_scherm.h</code>, <code>hw_touch.h</code>, <code>hw_io.h</code>).</p>
+
+  <h3 data-t="o_scherm">Scherm</h3>
+  <dl>
+    <dt>tft</dt><dd data-t="o_tft">Het schermobject (Arduino_GFX op de ESP32-S3, TFT_eSPI of ILI9341 op de kleinere schermen). Tekenen gaat met de gewone functies: <code>tft.fillScreen()</code>, <code>tft.fillRect()</code>, <code>tft.print()</code>.</dd>
+    <dt>tft_setup()</dt><dd data-t="o_tft_setup">Start het scherm, zet de rotatie en toont het startscherm.</dd>
+    <dt>tft_scherm_helderheid()</dt><dd data-t="o_tft_helder">Zet de achtergrondverlichting op <code>tft_helderheid</code> (0 tot 100), of uit als <code>tft_actief</code> false is.</dd>
+    <dt>tft_loop()</dt><dd data-t="o_tft_loop">Zet het scherm uit na <code>scherm_timer</code> seconden zonder aanraking en weer aan bij een tik.</dd>
+    <dt>bkos_logo(x, y, [schaal], kleur)</dt><dd data-t="o_logo">Tekent het BKOS-logo.</dd>
+    <dt>kleur_groen, kleur_beige, kleur_zwart, …</dt><dd data-t="o_kleuren">Vaste kleuren in RGB565.</dd>
+  </dl>
+
+  <h3 data-t="o_touch">Aanraking</h3>
+  <dl>
+    <dt>ts_setup()</dt><dd data-t="o_ts_setup">Start de aanraaklaag: XPT2046 op de kleine schermen, GT911 op de ESP32-S3.</dd>
+    <dt>ts_touched()</dt><dd data-t="o_ts_touched">Geeft true als het scherm nu wordt aangeraakt. Zet ook <code>actieve_touch</code> en <code>scherm_touched</code> (het moment in <code>millis()</code>).</dd>
+    <dt>touch_x(), touch_y()</dt><dd data-t="o_ts_xy">De plek van de aanraking, omgerekend naar het raster van 240 × 320 waarin BKOS4 zijn schermen ontwerpt.</dd>
+  </dl>
+
+  <h3 data-t="o_io">IO-modules</h3>
+  <p data-t="o_io_intro">De IO-modules zijn ketens van schuifregisters: per kanaal één bit naar buiten (schakelen) en één bit naar binnen (meten). BKOS4 kent twee manieren om ze aan te sluiten (<code>IO_METHODE</code>):</p>
+  <ul>
+    <li data-t="o_io_m1"><strong>1, direct</strong>: de microcontroller klokt zelf, met de pinnen <code>HC_PCK</code> (parallelle klok), <code>HC_SCK</code> (seriële klok), <code>HC_UIT</code> (data uit), <code>HC_IN</code> (data in) en <code>HC_ID</code> (module-ID). Gebruikt op de Pico en de ESP32 op de eigen printplaat.</li>
+    <li data-t="o_io_m2"><strong>2, via een module</strong>: een ATtiny doet het klokken en praat serieel met de microcontroller. Gebruikt op de CYD en de ESP32-S3-schermen.</li>
+  </ul>
+  <dl>
+    <dt>io_boot()</dt><dd data-t="o_io_boot">Zet de IO klaar, zoekt uit welke modules er zijn en laadt de standaardindeling.</dd>
+    <dt>io_detect()</dt><dd data-t="o_io_detect">Leest de ID-code van elke aangesloten module in <code>aparaten[]</code> (aantal in <code>aparaten_cnt</code>).</dd>
+    <dt>io()</dt><dd data-t="o_io_io">Eén ronde: alle gewenste standen in <code>io_output[]</code> naar buiten en alle metingen naar <code>io_input[]</code>. Een gewijzigde ingang krijgt <code>io_gewijzigd[i] = true</code>.</dd>
+    <dt>io_loop()</dt><dd data-t="o_io_loop">Roept <code>io()</code> aan zodra <code>io_timer</code> (standaard 5000 ms) voorbij is.</dd>
+    <dt>io_schakel(knop)</dt><dd data-t="o_io_schakel">Zet een kanaal om, ook voor omgekeerde schakelingen.</dd>
+    <dt>io_output_status(waarde)</dt><dd data-t="o_io_status">Zet een waarde uit <code>io_output[]</code> om naar wat je toont: 0 uit, 1 aan, 2 geblokkeerd.</dd>
+  </dl>
+  <p class="klein" data-t="o_io_output">Waarden in <code>io_output[]</code>: 0 uit, 1 aan, 2 omgekeerd uit (hoog), 3 omgekeerd aan (laag), 4 geblokkeerd (laag), 5 omgekeerd geblokkeerd (hoog).</p>
+  <div class="tabel-wrap">
+    <table class="lijst">
+      <thead><tr><th>ID</th><th data-t="o_th_module">Module</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td class="tekst" data-t="o_m2">8-bit logische module (8 ingangen)</td></tr>
+        <tr><td>3</td><td class="tekst" data-t="o_m3">16-bit logische module (16 ingangen)</td></tr>
+        <tr><td>50</td><td class="tekst" data-t="o_m50">8-bit hub</td></tr>
+        <tr><td>51</td><td class="tekst" data-t="o_m51">analoge hub</td></tr>
+        <tr><td>52</td><td class="tekst" data-t="o_m52">UART-hub</td></tr>
+        <tr><td>130</td><td class="tekst" data-t="o_m130">8-bit schakelmodule (8 uitgangen)</td></tr>
+        <tr><td>147</td><td class="tekst" data-t="o_m147">16-bit schakelmodule (16 uitgangen)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="klein dim" data-t="o_m_meer">In de code staan nog meer codes gereserveerd (communicatie, knoppenpanelen, spelcontrollers); die zijn nog niet uitgewerkt.</p>
+
+  <h3 data-t="o_net">WiFi en updates</h3>
+  <dl>
+    <dt>wifimanager()</dt><dd data-t="o_wm">Verbindt met het bekende WiFi-netwerk, of opent het netwerk <code>BKOS4</code> om er een in te stellen.</dd>
+    <dt>connectToWiFi(), checkWiFi()</dt><dd data-t="o_wifi">Verbinding maken en controleren; de stand staat in <code>wifi__verbonden</code>.</dd>
+    <dt>ota_setup(), ota_loop()</dt><dd data-t="o_ota">Zoekt bij de start op GitHub naar een nieuwere versie en installeert die, en zet updaten via het netwerk vanuit de Arduino IDE aan.</dd>
+  </dl>
+  <p class="bron" data-t="o_b_bron">Bron: <a href="https://github.com/BrendanKoster86/BaseKOS">BaseKOS</a> en <a href="https://github.com/BrendanKoster86/BKOS4">BKOS4</a> op GitHub.</p>
+</section>
+
+<!-- ============ BKOS-NUI ============ -->
+<section class="blok api" id="nui">
+  <h2 data-t="o_n_titel">BKOS-NUI aanpassen</h2>
+  <p data-t="o_n_intro">In BKOS-NUI staat alles wat per bord verschilt in <code>platform.h</code>: schermmaat, pinnen, aanraaklaag en IO-bus. Het bord kies je bij het compileren met een vlag, zoals <code>-DPLATFORM_CYD28=1</code>; zonder vlag is het de ESP32-S3, en een RP2040 wordt vanzelf herkend.</p>
+  <dl>
+    <dt>tft_setup(), tft_loop()</dt><dd data-t="o_n_tft">Scherm starten en bijhouden (onder andere de schermtimer).</dd>
+    <dt>tft_helderheid_zet(pct)</dt><dd data-t="o_n_helder">Helderheid in procenten.</dd>
+    <dt>ts_setup(), ts_touched(), touch_x(), touch_y()</dt><dd data-t="o_n_ts">Aanraking, met een kalibratie die wordt bewaard (<code>ts_kalibratie_laden()</code>, <code>ts_kalibratie_opslaan()</code>).</dd>
+    <dt>io_detect()</dt><dd data-t="o_n_detect">Zoekt de aangesloten modules (tot 30, samen tot 240 kanalen).</dd>
+    <dt>io_cyclus()</dt><dd data-t="o_n_cyclus">Eén ronde schakelen en meten, met <code>io_output[]</code>, <code>io_input[]</code>, <code>io_richting[]</code> en <code>io_namen[]</code> per kanaal.</dd>
+    <dt>io_kanaal_label(kanaal, buf, len)</dt><dd data-t="o_n_label">Het label van een kanaal, zoals A1 of B16.</dd>
+  </dl>
+  <div class="opmerking">
+    <p data-t="o_n_regels">Twee regels die je niet wilt missen. Een kanaal dat als ingang is ingesteld, wordt nooit als uitgang aangestuurd. En op de ESP32-S3 en de CYD loopt de IO-bus naar de ATtiny over dezelfde seriële poort als <code>Serial</code>: gebruik daar geen <code>Serial.print</code>, dat verstoort de IO.</p>
+  </div>
+  <p class="bron" data-t="o_n_bron">Bron: <a href="https://github.com/brennyc86/BKOS-NUI/tree/main/BKOS_NUI">BKOS_NUI</a> (<code>platform.h</code>, <code>hw_scherm.h</code>, <code>hw_touch.h</code>, <code>hw_io.h</code>, <code>io.h</code>). De firmware voor de ATtiny staat in <a href="https://github.com/brennyc86/BKOSS">BKOSS</a>.</p>
+</section>
+
+<!-- ============ Lua ============ -->
+<section class="blok api" id="lua">
+  <h2 data-t="o_l_titel">Een app maken</h2>
+  <p data-t="o_l_intro">Een app is een map met <code>manifest.json</code> en <code>main.lua</code>. Hij draait in Lua 5.4, afgeschermd van bestanden en netwerk; alles gaat via de <code>bkos.*</code>-functies. Je ontwerpt voor één schermmaat en BKOS schaalt naar het echte scherm.</p>
+<pre class="codeblok"><code>function bkos.draw()
+  bkos.fillScreen(bkos.colors.bg)
+  local tijd = bkos.data.read("sys.tijd") or "--:--"
+  bkos.drawText(bkos.W/2 - 120, 100, tijd, 8, bkos.colors.cyan)
+end
+
+function bkos.touch(x, y)
+  bkos.io.toggleName("salon")   <span class="c">-- schakel een kanaal op naam</span>
+  bkos.draw()
+end</code></pre>
+  <dl>
+    <dt>bkos.fillRect, drawLine, fillCircle, drawText, …</dt><dd data-t="o_l_teken">Tekenen en tekst; <code>bkos.W</code> en <code>bkos.H</code> zijn de afmetingen, <code>bkos.colors.*</code> de kleuren van het thema.</dd>
+    <dt>bkos.io.read / write / toggle (nr)</dt><dd data-t="o_l_io">IO-kanalen op nummer; met <code>readName</code>, <code>writeName</code> en <code>toggleName</code> op naam.</dd>
+    <dt>bkos.io.count(), moduleCount(), moduleType(nr)</dt><dd data-t="o_l_mod">Hoeveel kanalen en modules er zijn, en van welk type.</dd>
+    <dt>bkos.data.read / write (sleutel)</dt><dd data-t="o_l_data">Gedeelde gegevens zoals tijd, weer en getij, met <code>bkos.data.age()</code> voor de ouderdom.</dd>
+    <dt>bkos.sys.version(), millis(), log()</dt><dd data-t="o_l_sys">Systeem.</dd>
+  </dl>
+  <div class="knoppen">
+    <a class="knop" href="https://github.com/brennyc86/BKOS-NUI/blob/main/docs/BKOS_APP_HANDLEIDING.md" data-t="o_l_knop1">Volledige handleiding</a>
+    <a class="knop rand" href="https://github.com/brennyc86/BKOS-NUI/blob/main/appstore/AANBIEDEN.md" data-t="o_l_knop2">Een app aanbieden</a>
+  </div>
+</section>
+
+<section class="blok">
+  <p class="klein dim" data-t="o_hardware">Informatie over de hardware zelf staat op <a href="https://bootcomputer.nl/">bootcomputer.nl</a>. Een fout gevonden of een vraag? <a href="https://github.com/brennyc86/BKOS-NUI/issues">Maak een issue aan op GitHub</a>.</p>
+</section>
+
+</div>
+</main>
+
+<footer class="voet">
+  <div class="breed">
+    <p data-t="voet">BKOS is een niet-commercieel project van Brendan Koster. De hardware staat op <a href="https://bootcomputer.nl/">bootcomputer.nl</a>, de code op <a href="https://github.com/brennyc86/BKOS-NUI">GitHub</a>.</p>
+    <p class="klein" data-t="privacy">Geen cookies, geen tracking. Versie-informatie haalt je browser rechtstreeks op bij GitHub.</p>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

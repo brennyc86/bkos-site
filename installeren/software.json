@@ -1,0 +1,181 @@
+{
+ "_uitleg": "Bronlijst voor de installer en de downloadpagina. Nieuwe software of versie: voeg hier een regel toe. offset in bytes (0=0x0 bootloader, 32768=0x8000 partitietabel, 57344=0xE000 otadata, 65536=0x10000 programma). BKOS-NUI komt uit releases.json van BKOS-NUI zelf.",
+ "software": [
+  {
+   "id": "nui",
+   "naam": "BKOS-NUI",
+   "bron": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/releases.json",
+   "borden": [
+    {
+     "id": "s3_70",
+     "naam": "ESP32-S3 7\" (ESP32-8048S070C)",
+     "chip": "ESP32-S3",
+     "sleutel": "url_s3",
+     "schoon": {
+      "vanaf": "0.2.5",
+      "delen": [
+       {
+        "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/bkos_esp32s3_8048s070.bootloader.bin",
+        "offset": 0
+       },
+       {
+        "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/bkos_esp32s3_8048s070.partitions.bin",
+        "offset": 32768
+       }
+      ]
+     },
+     "bijwerken": [
+      {
+       "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
+       "offset": 57344
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bkos4",
+   "naam": "BKOS4",
+   "code": "https://github.com/BrendanKoster86/BKOS4",
+   "borden": [
+    {
+     "id": "s3_70",
+     "naam": "ESP32-S3 7\" (ESP32-8048S070C)",
+     "chip": "ESP32-S3",
+     "wissen": true,
+     "versies": [
+      {
+       "versie": "4.T260312",
+       "datum": "2026-03-12",
+       "delen": [
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260312/esp32.esp32.esp32s3/BKOS4.ino.bootloader.bin",
+         "offset": 0
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260312/esp32.esp32.esp32s3/BKOS4.ino.partitions.bin",
+         "offset": 32768
+        },
+        {
+         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
+         "offset": 57344
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260312/esp32.esp32.esp32s3/BKOS4.ino.bin",
+         "offset": 65536
+        }
+       ]
+      },
+      {
+       "versie": "4.T260303",
+       "datum": "2026-03-03",
+       "delen": [
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260303/esp32.esp32.esp32s3/BKOS4.ino.bootloader.bin",
+         "offset": 0
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260303/esp32.esp32.esp32s3/BKOS4.ino.partitions.bin",
+         "offset": 32768
+        },
+        {
+         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
+         "offset": 57344
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260303/esp32.esp32.esp32s3/BKOS4.ino.bin",
+         "offset": 65536
+        }
+       ]
+      },
+      {
+       "versie": "4.T260225",
+       "datum": "2026-02-25",
+       "delen": [
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260225/esp32.esp32.esp32s3/BKOS4.ino.bootloader.bin",
+         "offset": 0
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260225/esp32.esp32.esp32s3/BKOS4.ino.partitions.bin",
+         "offset": 32768
+        },
+        {
+         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
+         "offset": 57344
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260225/esp32.esp32.esp32s3/BKOS4.ino.bin",
+         "offset": 65536
+        }
+       ]
+      },
+      {
+       "versie": "4.T260210",
+       "datum": "2026-02-10",
+       "delen": [
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260210/esp32.esp32.esp32s3/BKOS4.ino.bootloader.bin",
+         "offset": 0
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260210/esp32.esp32.esp32s3/BKOS4.ino.partitions.bin",
+         "offset": 32768
+        },
+        {
+         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
+         "offset": 57344
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260210/esp32.esp32.esp32s3/BKOS4.ino.bin",
+         "offset": 65536
+        }
+       ]
+      },
+      {
+       "versie": "4.T260116",
+       "datum": "2026-01-16",
+       "delen": [
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260116/esp32.esp32.esp32s3/BKOS4.ino.bootloader.bin",
+         "offset": 0
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260116/esp32.esp32.esp32s3/BKOS4.ino.partitions.bin",
+         "offset": 32768
+        },
+        {
+         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
+         "offset": 57344
+        },
+        {
+         "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260116/esp32.esp32.esp32s3/BKOS4.ino.bin",
+         "offset": 65536
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bkos3",
+   "naam": "BKOS3",
+   "code": "https://github.com/BrendanKoster86/BKOS3",
+   "borden": [
+    {
+     "id": "picow",
+     "naam": "Raspberry Pi Pico W",
+     "chip": "RP2040",
+     "versies": [
+      {
+       "versie": "3.240904",
+       "datum": "2024-09-04",
+       "uf2": "https://raw.githubusercontent.com/BrendanKoster86/BKOS3/1fdc7265d8eb20574c6983e06621ba9af9a64c4d/build/rp2040.rp2040.rpipicow/BKOS3.ino.uf2"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -13,3 +13,5 @@ Schrijf en antwoord in het Nederlands. Eigenaar: Brendan.
   van Brendan. Test op 390 en 1280 px breed.
 - Server: Neurenberg (46.224.153.119, Virtualmin). Virtuele server `bkos.nl` (gebruiker `bkos`) met sub-servers
   `test.bkos.nl` en `online.bkos.nl`. Kom niet aan andere sites op die server.
+- Nieuwe software of versie in de installer/downloads: voeg een regel toe aan `installeren/software.json` (bestanden altijd via een vaste commit-SHA, offsets in bytes). BKOS-NUI-versies komen vanzelf uit `releases.json`.
+- Engelse teksten voor alle pagina's staan in `site.js` (object `EN`); elke pagina heeft `data-pagina` op `<body>`.
