@@ -28,7 +28,7 @@ if [ "$DOEL" = online ]; then
   mkdir -p "$TMP/site/installer"
   cp "$NUI/installer/index.html" "$TMP/site/installer/"
 else
-  git -C "$HIER" archive HEAD index.html stijl.css site.js afbeeldingen downloads ontwikkelaars installeren binnenkort | tar -x -C "$TMP/site"
+  git -C "$HIER" archive HEAD index.html stijl.css site.js afbeeldingen talen downloads ontwikkelaars installeren binnenkort | tar -x -C "$TMP/site"
   if [ "$DOEL" = binnenkort ]; then
     mv "$TMP/site/binnenkort" "$TMP/b"; rm -rf "$TMP/site"; mv "$TMP/b" "$TMP/site"
   else

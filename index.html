@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BKOS: software voor aanraakschermen</title>
-<meta name="description" content="BKOS is software voor microcontrollers met een aanraakscherm. Hier download je BKOS en de eerdere versies BKOS3 en BKOS4, bekijk je de code en lees je hoe je er zelf mee verder bouwt.">
+<title>BKOS: portaal voor je boordcomputer</title>
+<meta name="description" content="Verbind met je boordcomputer via BKOS Online connect of installeer de BKOS-firmware. Met downloads, uitleg en de code op GitHub.">
 <meta name="theme-color" content="#0f2419">
 <link rel="icon" href="afbeeldingen/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stijl.css">
-<meta property="og:title" content="BKOS: software voor aanraakschermen">
-<meta property="og:description" content="Downloads, code en uitleg om zelf een BKOS-versie te maken.">
+<link rel="alternate" hreflang="nl" href="https://bkos.nl/">
+<link rel="alternate" hreflang="en" href="https://bkos.nl/?lang=en">
+<link rel="alternate" hreflang="de" href="https://bkos.nl/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://bkos.nl/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://bkos.nl/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://bkos.nl/">
+<meta property="og:title" content="BKOS: portaal voor je boordcomputer">
+<meta property="og:description" content="Verbinden met je boordcomputer of de firmware installeren.">
 <meta property="og:image" content="afbeeldingen/scherm-huispaneel.jpg">
 </head>
 <body data-pagina="home">
@@ -20,13 +26,15 @@
   <div class="breed kop-in">
     <a class="merk" href="./" aria-label="BKOS"><img src="afbeeldingen/logo.svg" alt="" width="66" height="22"><span>BKOS</span></a>
     <nav class="menu" id="menu">
+      <a href="installeren/" data-t="nav_installeren">Installeren</a>
       <a href="downloads/" data-t="nav_downloads">Downloads</a>
       <a href="ontwikkelaars/" data-t="nav_zelf">Zelf bouwen</a>
       <a href="https://github.com/brennyc86/BKOS-NUI" data-t="nav_code">Code</a>
       <a href="https://bootcomputer.nl/" data-t="nav_hardware">Hardware</a>
     </nav>
     <div class="kop-rechts">
-      <button class="taal" id="taalknop" type="button" aria-label="Switch to English">EN</button>
+      <a class="snel" href="https://online.bkos.nl/" data-t="nav_connect">Online connect</a>
+      <div class="taalkeuze" id="taalkeuze"></div>
       <button class="menuknop" id="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -34,38 +42,47 @@
 
 <main>
 
-<section class="held">
-  <div class="breed held-in">
-    <div>
-      <h1>BKOS</h1>
-      <p class="intro" data-t="h_intro">Software voor microcontrollers met een aanraakscherm. Hier vind je de firmware om te installeren, de code op GitHub en uitleg om er zelf mee verder te bouwen.</p>
-      <div class="knoppen">
-        <a class="knop" href="downloads/" data-t="h_knop_dl">Downloaden</a>
-        <a class="knop rand" href="https://github.com/brennyc86/BKOS-NUI" data-t="h_knop_code">Code op GitHub</a>
-      </div>
-      <p class="stabiel" id="stabiel-held" hidden></p>
+<section class="portaal">
+  <div class="breed">
+    <h1 data-t="p_titel">Je boordcomputer met BKOS</h1>
+    <div class="portaal-kaarten">
+      <a class="poort" href="https://online.bkos.nl/">
+        <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.6" fill="currentColor"/></svg>
+        <strong data-t="p_connect_titel">Verbinden met je boordcomputer</strong>
+        <span data-t="p_connect_tekst">BKOS Online connect: bedien je boordcomputer via Bluetooth of via internet.</span>
+        <em data-t="p_connect_knop">Open online.bkos.nl</em>
+      </a>
+      <a class="poort" href="installeren/">
+        <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg>
+        <strong><span data-t="p_install_titel">Firmware installeren</span> <span class="label test" data-t="i_test">in test</span></strong>
+        <span data-t="p_install_tekst">BKOS op je scherm zetten of bijwerken, via USB in Chrome of Edge.</span>
+        <em data-t="p_install_knop">Naar de installer</em>
+      </a>
     </div>
-    <figure class="held-beeld">
-      <img src="afbeeldingen/scherm-huispaneel.jpg" width="800" height="480" alt="BKOS op een 7-inch scherm: het huispaneel met verlichting en apparaten als tegels" data-t-alt="alt_huispaneel">
-    </figure>
+    <p class="stabiel" id="stabiel-held" hidden></p>
   </div>
 </section>
 
 <section class="blok">
-  <div class="breed drie">
+  <div class="breed vier">
     <div class="tegel">
-      <h3 data-t="t1_titel">Downloaden</h3>
-      <p data-t="t1_tekst">De huidige versie en de eerdere versies BKOS4 en BKOS3, met uitleg per bord.</p>
+      <h3 data-t="t1_titel">Downloads</h3>
+      <p data-t="t1_tekst">De huidige versie en de eerdere versies BKOS4 en BKOS3, als losse bestanden.</p>
       <a class="verder" href="downloads/" data-t="t1_link">Naar de downloads</a>
     </div>
     <div class="tegel">
       <h3 data-t="t2_titel">Zelf bouwen</h3>
-      <p data-t="t2_tekst">Welke functies BKOS heeft om het scherm, de aanraaklaag en de IO aan te sturen, en hoe je daarmee een eigen versie maakt.</p>
+      <p data-t="t2_tekst">De functies van BKOS voor scherm, aanraaklaag en IO, om een eigen versie of app te maken.</p>
       <a class="verder" href="ontwikkelaars/" data-t="t2_link">Naar de uitleg</a>
     </div>
     <div class="tegel">
+      <h3 data-t="t4_titel">Code</h3>
+      <p data-t="t4_tekst">Alle code van BKOS is openbaar in te zien op GitHub.</p>
+      <a class="verder" href="https://github.com/brennyc86/BKOS-NUI" data-t="t4_link">Naar GitHub</a>
+    </div>
+    <div class="tegel">
       <h3 data-t="t3_titel">Hardware</h3>
-      <p data-t="t3_tekst">BKOS draait op de Bootcomputer, een boordcomputer voor aan boord. De informatie over die hardware staat op bootcomputer.nl.</p>
+      <p data-t="t3_tekst">BKOS draait op de Bootcomputer. De informatie over die hardware staat op bootcomputer.nl.</p>
       <a class="verder" href="https://bootcomputer.nl/" data-t="t3_link">Naar bootcomputer.nl</a>
     </div>
   </div>
@@ -112,7 +129,7 @@
 <footer class="voet">
   <div class="breed">
     <p data-t="voet">BKOS is een niet-commercieel project van Brendan Koster. De hardware staat op <a href="https://bootcomputer.nl/">bootcomputer.nl</a>, de code op <a href="https://github.com/brennyc86/BKOS-NUI">GitHub</a>.</p>
-    <p class="klein" data-t="privacy">Geen cookies, geen tracking. Versie-informatie haalt je browser rechtstreeks op bij GitHub.</p>
+    <p class="klein" data-t="privacy">Geen cookies, geen tracking. Alleen je taalkeuze wordt in je browser bewaard. Versie-informatie haalt je browser rechtstreeks op bij GitHub.</p>
   </div>
 </footer>
 

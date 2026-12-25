@@ -179,3 +179,44 @@ select { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .banner a { color: inherit; }
+
+/* portaal (voorpagina) */
+.portaal { background: var(--groen-donker); color: #e6e9df; padding: 40px 0 44px; }
+.portaal h1 { color: var(--wit); font-size: clamp(1.6rem, 4.2vw, 2.4rem); margin-bottom: 22px; }
+.portaal-kaarten { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.poort {
+  display: flex; flex-direction: column; gap: 6px; text-decoration: none;
+  background: var(--groen); border: 1px solid rgba(216, 196, 142, .35); border-radius: 16px;
+  padding: 22px 22px 20px; color: #dfe6dc;
+}
+.poort:hover { background: var(--groen-licht); border-color: var(--goud); color: #dfe6dc; }
+.poort svg { color: var(--goud); margin-bottom: 4px; }
+.poort strong { color: var(--wit); font-size: 1.3rem; line-height: 1.25; }
+.poort em { font-style: normal; font-weight: 600; color: var(--goud); margin-top: 6px; }
+.poort em::after { content: " \2192"; }
+.poort .label.test { vertical-align: middle; font-size: .68rem; }
+.vier { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+
+/* snelle link + taalkeuze in de kop */
+.snel { background: var(--goud); color: var(--groen-donker); text-decoration: none; font-weight: 600; font-size: .86rem; padding: 6px 11px; border-radius: 8px; white-space: nowrap; }
+.snel:hover { background: #e6d6a8; color: var(--groen-donker); }
+.taalkeuze { position: relative; }
+.taalkeuze > button { display: flex; align-items: center; gap: 6px; background: none; border: 1px solid rgba(216, 196, 142, .45); color: var(--goud); font: inherit; font-size: .8rem; font-weight: 600; padding: 4px 8px; border-radius: 7px; cursor: pointer; }
+.taalkeuze > button:hover { background: rgba(216, 196, 142, .14); }
+.vlag { width: 20px; height: 14px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); display: block; }
+.talen { position: absolute; right: 0; top: calc(100% + 6px); background: var(--wit); border: 1px solid var(--lijn); border-radius: 10px; padding: 6px; margin: 0; list-style: none; min-width: 170px; box-shadow: 0 8px 24px rgba(15, 36, 25, .18); z-index: 30; }
+.talen[hidden] { display: none; }
+.talen a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 7px; color: var(--tekst); text-decoration: none; font-size: .95rem; }
+.talen a:hover, .talen a[aria-current="true"] { background: var(--papier); }
+@media (max-width: 960px) { .vier { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .portaal-kaarten { grid-template-columns: 1fr; gap: 12px; } }
+@media (max-width: 560px) {
+  .portaal { padding: 22px 0 26px; }
+  .portaal h1 { margin-bottom: 14px; }
+  .poort { padding: 16px 16px 14px; }
+  .poort strong { font-size: 1.12rem; }
+  .poort svg { width: 26px; height: 26px; }
+  .vier { grid-template-columns: 1fr; }
+  .kop-in { gap: 10px; }
+  .merk span { display: none; }
+}

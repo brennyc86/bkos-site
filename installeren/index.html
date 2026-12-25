@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#0f2419">
 <link rel="icon" href="../afbeeldingen/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../stijl.css">
+<link rel="alternate" hreflang="nl" href="https://bkos.nl/installeren/">
+<link rel="alternate" hreflang="en" href="https://bkos.nl/installeren/?lang=en">
+<link rel="alternate" hreflang="de" href="https://bkos.nl/installeren/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://bkos.nl/installeren/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://bkos.nl/installeren/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://bkos.nl/installeren/">
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js"></script>
 </head>
 <body data-pagina="installeren">
@@ -18,13 +24,15 @@
   <div class="breed kop-in">
     <a class="merk" href="../" aria-label="BKOS"><img src="../afbeeldingen/logo.svg" alt="" width="66" height="22"><span>BKOS</span></a>
     <nav class="menu" id="menu">
+      <a href="./" aria-current="page" data-t="nav_installeren">Installeren</a>
       <a href="../downloads/" data-t="nav_downloads">Downloads</a>
       <a href="../ontwikkelaars/" data-t="nav_zelf">Zelf bouwen</a>
       <a href="https://github.com/brennyc86/BKOS-NUI" data-t="nav_code">Code</a>
       <a href="https://bootcomputer.nl/" data-t="nav_hardware">Hardware</a>
     </nav>
     <div class="kop-rechts">
-      <button class="taal" id="taalknop" type="button" aria-label="Switch to English">EN</button>
+      <a class="snel" href="https://online.bkos.nl/" data-t="nav_connect">Online connect</a>
+      <div class="taalkeuze" id="taalkeuze"></div>
       <button class="menuknop" id="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </div>
