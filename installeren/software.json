@@ -1,5 +1,5 @@
 {
- "_uitleg": "Bronlijst voor de installer en de downloadpagina. Nieuwe software of versie: voeg hier een regel toe. offset in bytes (0=0x0 bootloader, 32768=0x8000 partitietabel, 57344=0xE000 otadata, 65536=0x10000 programma). BKOS-NUI komt uit releases.json van BKOS-NUI zelf.",
+ "_uitleg": "Bronlijst voor de installer en de downloadpagina. Nieuwe software of versie: voeg hier een regel toe. offset in bytes (0=0x0 bootloader, 32768=0x8000 partitietabel, 57344=0xE000 otadata (alleen BKOS-NUI), 65536=0x10000 programma). BKOS-NUI komt uit releases.json van BKOS-NUI zelf. BKOS4: uitsluitend Brendans eigen bestanden uit build/<versie>/ in BrendanKoster86/BKOS4, niets zelf bouwen.",
  "software": [
   {
    "id": "nui",
@@ -57,10 +57,6 @@
          "offset": 32768
         },
         {
-         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
-         "offset": 57344
-        },
-        {
          "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260312/esp32.esp32.esp32s3/BKOS4.ino.bin",
          "offset": 65536
         }
@@ -77,10 +73,6 @@
         {
          "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260303/esp32.esp32.esp32s3/BKOS4.ino.partitions.bin",
          "offset": 32768
-        },
-        {
-         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
-         "offset": 57344
         },
         {
          "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260303/esp32.esp32.esp32s3/BKOS4.ino.bin",
@@ -101,10 +93,6 @@
          "offset": 32768
         },
         {
-         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
-         "offset": 57344
-        },
-        {
          "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260225/esp32.esp32.esp32s3/BKOS4.ino.bin",
          "offset": 65536
         }
@@ -123,10 +111,6 @@
          "offset": 32768
         },
         {
-         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
-         "offset": 57344
-        },
-        {
          "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260210/esp32.esp32.esp32s3/BKOS4.ino.bin",
          "offset": 65536
         }
@@ -143,10 +127,6 @@
         {
          "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260116/esp32.esp32.esp32s3/BKOS4.ino.partitions.bin",
          "offset": 32768
-        },
-        {
-         "path": "https://raw.githubusercontent.com/brennyc86/BKOS-NUI/main/firmware/reset_otadata.bin",
-         "offset": 57344
         },
         {
          "path": "https://raw.githubusercontent.com/BrendanKoster86/BKOS4/ced69d1baee87edfe5ec18379c9d527f71e9b0a7/build/4.T260116/esp32.esp32.esp32s3/BKOS4.ino.bin",

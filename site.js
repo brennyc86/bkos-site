@@ -28,7 +28,7 @@
     v_titel: 'Versions', v_nu: 'now', v_dl: 'Download',
     v_nui: 'The current version, grown out of BKOS4. With Lua apps and an app store, linked devices and wireless updates. Currently developed and tested on the 7-inch ESP32-S3 screen.',
     v_bkos4: 'Set up to run on many different ESP32 configurations without dropping the Raspberry Pi Pico. Also works on the current 7-inch screens.',
-    v_bkos3: 'Made for the Raspberry Pi Pico W on the own circuit board, with a 2.8-inch screen.',
+    v_bkos3: 'Made for the Raspberry Pi Pico and Pico W on the own circuit board, with a 2.8- or 4-inch screen.',
     lic_titel: 'Licence',
     lic_tekst: 'Free to use for hobby and other non-commercial use. The software is licensed under PolyForm Noncommercial 1.0.0, hardware designs and documentation under CC BY-NC-SA 4.0. <a href="https://github.com/brennyc86/BKOS-NUI/blob/main/LICENTIE.md">The licence in plain language</a> (Dutch).',
     disc_titel: 'Disclaimer',
@@ -42,15 +42,15 @@
     d_nui_installer: 'Web installer', d_nui_windows: 'Installer for Windows',
     d_stabiel: 'Stable versions',
     d_th_versie: 'Version', d_th_datum: 'Date', d_th_bestand: 'File', d_th_bestanden: 'Files', d_th_borden: 'Boards',
-    d_nui_bin: 'The .bin file is the program itself (address 0x10000). On a device that already runs BKOS-NUI that is enough. For a new device or when coming from BKOS4, use the web installer with a full reinstall; it also writes the bootloader and the partition table.',
+    d_nui_bin: 'The .bin file is the program itself (address 0x10000). On a device that already runs BKOS-NUI that is enough. For a new device or when coming from BKOS4, choose a clean install in the web installer; it also writes the bootloader and the partition table.',
     d_nui_ander: 'Older versions for other boards',
     d_nui_ander_tekst: 'BKOS-NUI is set up in the code for six boards. Up to version 0.2.2 files for other boards were released as well. After that only for the ESP32-S3: development now focuses on the 7-inch screen, and the Raspberry Pi Pico build does not compile at the moment.',
-    d_b4_intro: 'BKOS4 was set up to run on many different ESP32 configurations without dropping the Raspberry Pi Pico. Ready-made files are available for the 7-inch screen (ESP32-8048S070C).',
+    d_b4_intro: 'BKOS4 was set up to run on many different ESP32 configurations without dropping the Raspberry Pi Pico. The files below are the builds that are ready in the BKOS4 repository, each version in its own folder. They are for the 7-inch screen (ESP32-8048S070C).',
     d_b4_noot: 'BKOS4 uses a different memory layout than BKOS-NUI. So write all three files and erase the memory first. On first start BKOS4 opens a WiFi network <code>BKOS4</code> to set up your own WiFi. With WiFi, BKOS4 can update itself to the newest BKOS4 version.',
-    d_b4_test: 'Installing from the browser will also be possible with the <a href="../installeren/?software=bkos4">new installer</a>. It is still being tested.',
+    d_b4_test: 'Installing from the browser is also possible with the <a href="../installeren/?software=bkos4">web installer</a>. It is still being tested.',
     d_b4_ander: 'Other configurations (Raspberry Pi Pico, ESP32 on the own circuit board, CYD, 4.3 inch) you build yourself in the Arduino IDE: choose the board with <code>HARDWARE</code> at the top of <code>BKOS4.ino</code>, as described in the README.',
     d_code: 'Code on GitHub',
-    d_b3_intro: 'For the Raspberry Pi Pico W on the own circuit board, with a 2.8-inch screen (ILI9341, 240 × 320).',
+    d_b3_intro: 'For the Raspberry Pi Pico and Pico W on the own circuit board, with a 2.8- or 4-inch screen. The file below is for the Pico W with the 2.8-inch screen (ILI9341, 240 × 320). For another screen or the Pico without W, change a few settings in <code>hardware.h</code> and build BKOS3 yourself: <code>scherm_ili</code> (9341 for 2.8 inch, 9488 for 4 inch) and <code>hoofd_module__model</code> (0 for the Pico with an ESP8266-01, 1 for the Pico W).',
     d_b3_hoe: 'To install: hold the BOOTSEL button on the Pico W and connect it over USB. A drive <code>RPI-RP2</code> appears. Drag the .uf2 file onto it; the Pico restarts by itself.',
 
     // ontwikkelaars
@@ -116,7 +116,7 @@
     o_hardware: 'Information about the hardware itself is on <a href="https://bootcomputer.nl/">bootcomputer.nl</a>. Found a bug or have a question? <a href="https://github.com/brennyc86/BKOS-NUI/issues">Open an issue on GitHub</a>.',
 
     // installeren
-    i_banner: 'This installer is still being tested. For BKOS-NUI, prefer the <a href="https://online.bkos.nl/installer/">trusted web installer</a>.',
+    i_banner: 'This installer is still being tested.',
     i_titel: 'Install from the browser', i_test: 'testing',
     i_intro: 'For BKOS-NUI, BKOS4 and BKOS3. Works in Chrome or Edge on a computer, with a USB cable.',
     i_s1: '1. Software', i_s2: '2. Board', i_s3: '3. Version', i_s4: '4. Install',
@@ -125,7 +125,7 @@
     i_schoon: 'Clean install: also bootloader and partition table, erases everything (needed when coming from BKOS4)',
     i_knop: 'Connect and install',
     i_geen_usb: 'This browser cannot install over USB. Use Chrome or Edge on a computer.',
-    i_wis_noot: 'Tick erasing the device in the next window. This software uses a different memory layout than what is on it now.',
+    i_wis_noot: 'Tick erasing the device in the next window. That is needed: this software uses a different memory layout than what is on it now, and without erasing the old software may keep starting.',
     i_uf2: 'Download the .uf2 file',
     i_pico_hoe: 'Hold the BOOTSEL button on the Pico W and connect it over USB. Drag the file onto the drive <code>RPI-RP2</code>; the Pico restarts by itself.',
     i_lijst: 'The list of software and versions is in <a href="software.json">software.json</a>. Adding a new version is one more entry.'

@@ -44,7 +44,7 @@
   <div class="kop2"><h2>BKOS-NUI</h2><span class="label" data-t="d_huidig">huidige versie</span></div>
   <p class="lead" data-t="d_nui_intro">Voor het 7-inch ESP32-S3-scherm (ESP32-8048S070C, 800 × 480). Daarna komen updates draadloos binnen.</p>
   <div class="knoppen">
-    <a class="knop" href="https://online.bkos.nl/installer/" data-t="d_nui_installer">Web-installer</a>
+    <a class="knop" href="../installeren/?software=nui" data-t="d_nui_installer">Web-installer</a>
     <a class="knop rand" href="https://github.com/brennyc86/BKOS-installer/releases/latest" data-t="d_nui_windows">Installer voor Windows</a>
   </div>
 
@@ -55,7 +55,7 @@
       <tbody id="nui-s3"><tr><td colspan="3" class="dim" data-t="laden">Laden…</td></tr></tbody>
     </table>
   </div>
-  <p class="klein dim" data-t="d_nui_bin">Het .bin-bestand is het programma zelf (adres 0x10000). Op een apparaat dat al BKOS-NUI heeft, is dat genoeg. Voor een nieuw apparaat of een overstap vanaf BKOS4 gebruik je de web-installer met een volledige herinstallatie; die zet ook de bootloader en de partitietabel neer.</p>
+  <p class="klein dim" data-t="d_nui_bin">Het .bin-bestand is het programma zelf (adres 0x10000). Op een apparaat dat al BKOS-NUI heeft, is dat genoeg. Voor een nieuw apparaat of een overstap vanaf BKOS4 kies je in de web-installer een schone installatie; die zet ook de bootloader en de partitietabel neer.</p>
 
   <details>
     <summary class="klein" data-t="d_nui_ander">Oudere versies voor andere borden</summary>
@@ -72,7 +72,7 @@
 <!-- ======================= BKOS4 ======================= -->
 <section class="software" id="bkos4">
   <div class="kop2"><h2>BKOS4</h2><span class="label">2025–2026</span></div>
-  <p class="lead" data-t="d_b4_intro">BKOS4 is opgezet om op veel verschillende ESP32-configuraties te draaien, zonder de Raspberry Pi Pico los te laten. Kant-en-klare bestanden zijn er voor het 7-inch scherm (ESP32-8048S070C).</p>
+  <p class="lead" data-t="d_b4_intro">BKOS4 is opgezet om op veel verschillende ESP32-configuraties te draaien, zonder de Raspberry Pi Pico los te laten. De bestanden hieronder zijn de builds die in de BKOS4-repo klaarstaan, per versie in een eigen map. Ze zijn voor het 7-inch scherm (ESP32-8048S070C).</p>
 
   <div class="tabel-wrap">
     <table class="lijst">
@@ -90,7 +90,7 @@ esptool.py --chip esp32s3 write_flash \
   0x0     BKOS4.ino.bootloader.bin \
   0x8000  BKOS4.ino.partitions.bin \
   0x10000 BKOS4.ino.bin</code></pre>
-  <p class="klein dim" data-t="d_b4_test">Installeren vanuit de browser kan straks ook met de <a href="../installeren/?software=bkos4">nieuwe installer</a>. Die wordt nog getest.</p>
+  <p class="klein dim" data-t="d_b4_test">Installeren vanuit de browser kan ook met de <a href="../installeren/?software=bkos4">web-installer</a>. Die wordt nog getest.</p>
   <p class="klein dim" data-t="d_b4_ander">Andere configuraties (Raspberry Pi Pico, ESP32 op de eigen printplaat, CYD, 4,3 inch) bouw je zelf in de Arduino IDE: kies het bord met <code>HARDWARE</code> bovenin <code>BKOS4.ino</code>, zoals beschreven in de README.</p>
   <div class="knoppen">
     <a class="knop rand klein" href="https://github.com/BrendanKoster86/BKOS4" data-t="d_code">Code op GitHub</a>
@@ -100,12 +100,12 @@ esptool.py --chip esp32s3 write_flash \
 <!-- ======================= BKOS3 ======================= -->
 <section class="software" id="bkos3">
   <div class="kop2"><h2>BKOS3</h2><span class="label">2024</span></div>
-  <p class="lead" data-t="d_b3_intro">Voor de Raspberry Pi Pico W op de eigen printplaat, met een 2,8-inch scherm (ILI9341, 240 × 320).</p>
+  <p class="lead" data-t="d_b3_intro">Voor de Raspberry Pi Pico en Pico W op de eigen printplaat, met een 2,8- of 4-inch scherm. Het bestand hieronder is voor de Pico W met het 2,8-inch scherm (ILI9341, 240 × 320). Voor een ander scherm of de Pico zonder W pas je in <code>hardware.h</code> een paar instellingen aan en bouw je BKOS3 zelf: <code>scherm_ili</code> (9341 voor 2,8 inch, 9488 voor 4 inch) en <code>hoofd_module__model</code> (0 voor de Pico met een ESP8266-01, 1 voor de Pico W).</p>
   <div class="tabel-wrap">
     <table class="lijst">
       <thead><tr><th data-t="d_th_versie">Versie</th><th data-t="d_th_bestand">Bestand</th></tr></thead>
       <tbody>
-        <tr><td>3.240904</td><td><a href="https://raw.githubusercontent.com/BrendanKoster86/BKOS3/1fdc7265d8eb20574c6983e06621ba9af9a64c4d/build/rp2040.rp2040.rpipicow/BKOS3.ino.uf2">BKOS3.ino.uf2</a></td></tr>
+        <tr><td>3.240904</td><td class="tekst">Pico W · 2,8" · <a href="https://raw.githubusercontent.com/BrendanKoster86/BKOS3/1fdc7265d8eb20574c6983e06621ba9af9a64c4d/build/rp2040.rp2040.rpipicow/BKOS3.ino.uf2">BKOS3.ino.uf2</a></td></tr>
       </tbody>
     </table>
   </div>
